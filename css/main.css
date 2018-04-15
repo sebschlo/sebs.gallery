@@ -116,26 +116,6 @@ textarea {
    height: 100%;
 }
 
-.enter_button_wrapper {
-  text-align: center;
-}
-
-.enter_button_wrapper button {
-    position: absolute;
-    top: 50%;
-}
-
-button {
-    background-color: #444444;
-    border: none;
-    color: white;
-    padding: 15px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-}
-
 @media (min-aspect-ratio: 16/9) {
   .fullscreen-bg_video {
     height: 300%;
@@ -150,36 +130,88 @@ button {
   }
 }
 
-/* Add some content at the bottom of the video/page */
-.content {
+.enter_button_wrapper {
+  text-align: center;
+  opacity: 0;
+}
+
+
+.enter_button_wrapper button {
+  position: absolute;
+  top: 50%;
+}
+
+.bar {
    position: fixed;
-   bottom: 0;
+   bottom: 10px;
+   left: 10px;
    background: rgba(1, 1, 1, 0.5);
    color: #f1f1f1;
-   width: 100%;
-   padding: 20px;
-}
-
-/* Style the button used to pause/play the video */
-#myBtn {
-   width: 200px;
-   font-size: 18px;
+   /* width: 100%; */
    padding: 10px;
-   border: none;
-   background: #000;
-   color: #fff;
-   cursor: pointer;
 }
 
-#myBtn:hover {
-   background: #ddd;
-   color: black;
+button {
+    background-color: rgba(1, 1, 1, 0.5);
+    border: none;
+    outline: none;
+    color: white;
+    padding: 10px 15px;
+    text-align: center;
+    display: inline-block;
+    font-size: 16px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: lighter;
+}
+
+.bar button {
+  background-color: rgba(0,0,0,0);
+}
+
+.gallery_wall div {
+  position: absolute;
+  display: flex;
+  font-family: 'Nunito', sans-serif;
+  font-weight: lighter;
+}
+
+#div_wall1 {
+  width: 80%
+  top: 20%;
+  left: 20%;
+  margin-top: -50px;
+  margin-left: -100px;
+}
+
+#div_wall1 .text_side {
+
+}
+
+#div_wall1 .image_side {
+
 }
 
 
+/* ANIMATIONS */
+.appear {
+  -webkit-animation: fadein 2s;
+  opacity: 1;
+}
 
+.disappear {
+  -webkit-animation: fadeout 2s;
+  display: none;
+}
 
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 
+@keyframes fadeout {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
 
 
 

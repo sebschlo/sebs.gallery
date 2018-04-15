@@ -13,6 +13,7 @@
 
         <link rel="stylesheet" href="css/normalize.css">
         <link rel="stylesheet" href="css/main.css">
+        <link href="https://fonts.googleapis.com/css?family=Nunito:200" rel="stylesheet">
     </head>
     <body>
         <!--[if lte IE 9]>
@@ -25,6 +26,10 @@
         <div class="fullscreen-bg">
           <video autoplay id="vid_intro" class="fullscreen-bg_video" poster="img/intro_poster.png">
             <source src="video/intro.mp4" type="video/mp4">
+          </video>
+
+          <video loop id="vid_intro_loop" class="fullscreen-bg_video hidden">
+            <source src="video/intro_loop.mp4" type="video/mp4">
           </video>
 
           <video id="vid_enter" class="fullscreen-bg_video hidden">
@@ -86,35 +91,42 @@
 
 
         <!-- The Content -->
-        <div class="enter_button_wrapper hidden">
+        <div class="enter_button_wrapper">
           <button class="button">ENTER</button>
         </div>
 
 
-        <div class="content">
-          <button type="button" id="btn_back">Back</button>
-          <button type="button" id="btn_next">Next</button>
+        <div class="bar">
+          <button type="button" id="btn_next" class="nav_button hidden"><i class="fas fa-chevron-left"></i></button>
+          <button type="button" id="btn_back" class="nav_button hidden"><i class="fas fa-chevron-right"></i></button>
+          <button type="button" id="btn_mute">
+            <i class="fas fa-volume-up"></i>
+            <i class="fas fa-volume-off hidden"></i>
+          </button>
         </div>
 
         <div class="gallery_wall">
-          <div id="gal_wall1">
+          <div class="div_wall1">
+            <div>
+            </div>
           </div>
 
-          <div id="gal_wall2">
+          <div id="div_wall2">
           </div>
 
-          <div id="gal_wall3">
+          <div id="div_wall3">
           </div>
 
-          <div id="gal_wall4">
+          <div id="div_wall4">
           </div>
 
-          <div id="gal_wall5">
+          <div id="div_wall5">
           </div>
         </div>
 
         <script src="js/vendor/modernizr-3.5.0.min.js"></script>
         <script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+        <script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js" integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+" crossorigin="anonymous"></script>
         <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.2.1.min.js"><\/script>')</script>
         <script src="js/plugins.js"></script>
         <script src="js/main.js"></script>
