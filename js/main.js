@@ -10,6 +10,7 @@ $('#vid_intro').get(0).onended = function() {
   $('.enter_button_wrapper').addClass('appear');
   $('#vid_intro_loop').removeClass('hidden').get(0).play();
   $(this).remove();
+  mixpanel.track('vid_intro_end');
 };
 
 $('.enter_button_wrapper > button').on('click', function() {
@@ -17,6 +18,7 @@ $('.enter_button_wrapper > button').on('click', function() {
     $('#vid_enter').removeClass('hidden').get(0).play();
     $('#vid_intro_loop').remove();
     $(this).removeClass('appear').addClass('disappear');
+    mixpanel.track('btn_enter_click');
   }
 });
 
@@ -26,9 +28,11 @@ $('#vid_enter').get(0).onended = function() {
     $(this).remove();
     $('#btn_next').removeClass('hidden').addClass('enter');
     in_transition = false;
+    mixpanel.track('vid_enter_end');
 };
 
 $('#btn_next').on('click', function () {
+  mixpanel.track('btn_next_click');
   if (global_index+1 < vid_walls.length && !in_transition) {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden').get(0).pause();
@@ -46,10 +50,12 @@ $('.vid_trans_f').each(function(index) {
     if (global_index == vid_walls.length - 1) {
       $('#btn_next').addClass('hidden');
     }
+    mixpanel.track('vid_trans_f_end');
   };
 });
 
 $('#btn_back').on('click', function () {
+  mixpanel.track('btn_back_click');
   if (global_index-1 >= 0 && !in_transition) {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden').get(0).pause();
@@ -67,6 +73,7 @@ $('.vid_trans_r').each(function(index) {
     if (global_index == 0) {
       $('#btn_back').addClass('hidden');
     }
+    mixpanel.track('vid_trans_r_end');
   };
 });
 
@@ -78,8 +85,10 @@ $('#btn_mute').on('click', function() {
   if (muted) {
     $('.fa-volume-up').addClass('hidden');
     $('.fa-volume-off').removeClass('hidden');
+    mixpanel.track('btn_mute_on');
   } else {
     $('.fa-volume-up').removeClass('hidden');
     $('.fa-volume-off').addClass('hidden');
+    mixpanel.track('btn_mute_off');
   }
 })
