@@ -197,12 +197,12 @@ button {
 
 /* ANIMATIONS */
 .appear {
-  -webkit-animation: fadein 2s;
+  -webkit-animation: fadein 2s forwards;
   opacity: 1;
 }
 
 .disappear {
-  -webkit-animation: fadeout 2s;
+  -webkit-animation: fadeout 2s forwards;
   display: none;
 }
 

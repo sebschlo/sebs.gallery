@@ -5,22 +5,22 @@ var div_walls = ['#div_wall1', '#div_wall2', '#div_wall3', '#div_wall4', '#div_w
 var global_index = -1;
 var in_transition = true;
 var muted = false;
+mixpanel.track('init');
 
 $('#vid_intro').on('play', function() {
   $('.loader').addClass('hidden');
+  mixpanel.track('vid_intro_start');
 });
 
 $('#vid_intro').get(0).onended = function() {
-  $('.enter_button_wrapper').addClass('appear');
-  $('#vid_intro_loop').removeClass('hidden').get(0).play();
-  $(this).remove();
+  $('#btn_enter').addClass('appear');
   mixpanel.track('vid_intro_end');
 };
 
-$('.enter_button_wrapper > button').on('click', function() {
+$('#btn_enter').on('click', function() {
   if (global_index < 0) {
     $('#vid_enter').removeClass('hidden').get(0).play();
-    $('#vid_intro_loop').remove();
+    $('#vid_intro').remove();
     $(this).removeClass('appear').addClass('disappear');
     mixpanel.track('btn_enter_click');
   }
