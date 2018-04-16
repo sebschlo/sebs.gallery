@@ -6,6 +6,10 @@ var global_index = -1;
 var in_transition = true;
 var muted = false;
 
+$('#vid_intro').on('play', function() {
+  $('.loader').addClass('hidden');
+});
+
 $('#vid_intro').get(0).onended = function() {
   $('.enter_button_wrapper').addClass('appear');
   $('#vid_intro_loop').removeClass('hidden').get(0).play();
