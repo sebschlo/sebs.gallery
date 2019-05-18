@@ -225,34 +225,83 @@ a {
   text-decoration: none;
 }
 
-.gallery_wall div {
-  position: absolute;
+.gallery_wall {
+  content: hidden;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  position: absolute;
+  z-index: -1;
+  height: 90%;
+  width: 100%;
+  margin-top: 0.5%;
   font-family: 'Nunito', sans-serif;
   font-weight: lighter;
+  font-size: 20px;
+}
+
+.wall_instance {
+  overflow: auto;
+  overflow: -moz-scrollbars-none;
+  min-height: 100px;
+}
+.wall_instance::-webkit-scrollbar { width: 0 !important }
+
+.gallery_wall img {
+  max-width: 65%;
+  max-height: 100%;
+  object-fit: contain;
+  overflow: hidden;
+}
+
+.gallery_wall div {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-grow: 1;
+}
+
+.wall_instance div {
+  min-width: 100px;
+  margin-bottom: 20px;
 }
 
 #div_wall1 {
-  width: 80%
-  top: 20%;
-  left: 20%;
-  margin-top: -50px;
-  margin-left: -100px;
+  margin-left: 12%;
+  margin-bottom: 3%;
+  margin-top: 2%;
+  width: 56%;
 }
 
-#div_wall1 .text_side {
-
+#div_wall2 {
+  margin-left: 32%;
+  margin-bottom: 1%;
+  margin-top: 2%;
+  width: 53%;
+  text-align: right;
 }
 
-#div_wall1 .image_side {
-
+#div_wall3 {
+  margin-left: 42%;
+  margin-bottom: 15%;
+  margin-top: 2%;
+  width: 45%;
 }
 
-.text {
-  font-family: 'Nunito', sans-serif;
-  font-weight: lighter;
-  font-size: 14px;
+#div_wall4 {
+  margin-left: 41%;
+  margin-bottom: 21%;
+  margin-top: 2%;
+  width: 49%;
+  text-align: right;
+}
 
+#div_wall5 {
+  margin-left: 14%;
+  margin-bottom: 7%;
+  margin-top: 4%;
+  width: 62%;
 }
 
 /* ANIMATIONS */

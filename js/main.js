@@ -13,7 +13,7 @@ checkforVideo();
 function checkforVideo() {
   var b = setInterval(function() {
     var vidElement = $('#vid_intro').get(0);
-    if(vidElement.readyState >= 3){
+    if(vidElement && vidElement.readyState >= 3){
         //Video is loaded
         $('.loader').addClass('hidden');
         $('#btn_play').removeClass('hidden');
@@ -67,7 +67,7 @@ function vid_enter_ended() {
   $('#inside_audio').get(0).play();
   $(vid_walls[global_index]).removeClass('hidden').get(0).play();
   $(this).remove();
-  $(div_walls[global_index]).removeClass('hidden');
+  $(div_walls[global_index]).addClass('appear').removeClass('hidden');
   $('#btn_left').addClass('enter').addClass('appear');
   in_transition = false;
   mixpanel.track('vid_enter_end');
@@ -79,6 +79,7 @@ $('#btn_left').on('click', function () {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden').get(0).pause();
     $(vid_transN_f[global_index]).removeClass('hidden').get(0).play();
+    $(div_walls[global_index]).addClass('disappear').removeClass('appear');
   }
 });
 
@@ -87,6 +88,7 @@ $('.vid_trans_f').each(function(index) {
     $(this).addClass('hidden');
     global_index++;
     $(vid_walls[global_index]).removeClass('hidden').get(0).play();
+    $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     in_transition = false;
     $('#btn_right').removeClass('disappear').addClass('appear');
     if (global_index == vid_walls.length - 1) {
@@ -102,6 +104,7 @@ $('#btn_right').on('click', function () {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden').get(0).pause();
     $(vid_transN_r[global_index-1]).removeClass('hidden').get(0).play();
+    $(div_walls[global_index]).removeClass('appear').addClass('disappear');
   };
 });
 
@@ -110,6 +113,7 @@ $('.vid_trans_r').each(function(index) {
     $(this).addClass('hidden');
     global_index--;
     $(vid_walls[global_index]).removeClass('hidden').get(0).play();
+    $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     in_transition = false;
     $('#btn_left').removeClass('disappear').addClass('appear');
     if (global_index == 0) {
