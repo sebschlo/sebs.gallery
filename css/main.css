@@ -139,6 +139,10 @@ textarea {
   top: 50%;
 }
 
+.aligned-right {
+  float: right;
+}
+
 .loader {
     border: 4px solid #f3f3f3; /* Light grey */
     border-top: 4px solid #4444;
@@ -173,15 +177,31 @@ textarea {
 #btn_enter {
   opacity: 0;
 }
+#btn_skip {
+  opacity: 0;
+}
+
+.corner-buttons {
+  position: fixed;
+  width: 80px;
+  top: 20px;
+  left: 20px;
+  float: left;
+}
+.corner-buttons > span {
+  display: block;
+  padding-bottom: 10px;
+}
 
 .bar {
    position: fixed;
-   bottom: 10px;
-   left: 10px;
+   bottom: 5%;
+   left: 5%;
    background: rgba(1, 1, 1, 0.5);
    color: #f1f1f1;
-   width: 100%;
+   width: 90%;
    padding: 10px;
+   display: inline;
 }
 
 button {
@@ -192,9 +212,13 @@ button {
     padding: 8px 8px;
     text-align: center;
     display: inline-block;
-    font-size: 14px;
     font-family: 'Nunito', sans-serif;
     font-weight: lighter;
+}
+
+a {
+  color: rgb(240, 240, 240);
+  text-decoration: none;
 }
 
 .bar button {
@@ -224,10 +248,11 @@ button {
 
 }
 
-h3 {
+.text {
   font-family: 'Nunito', sans-serif;
   font-weight: lighter;
-  color: rgb(123, 118, 118);
+  font-size: 14px;
+
 }
 
 /* ANIMATIONS */
