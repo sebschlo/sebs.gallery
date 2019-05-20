@@ -226,7 +226,6 @@ a {
 }
 
 .gallery_wall {
-  content: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -253,6 +252,19 @@ a {
   max-height: 100%;
   object-fit: contain;
   overflow: hidden;
+  padding-bottom: 15px;
+  padding-top: 15px;
+}
+
+.gallery_wall video, iframe {
+  width: 100%;
+  padding-bottom: 15px;
+  padding-top: 15px;
+}
+
+.gallery_wall a {
+  rgb(160, 140, 112);
+  text-decoration: underline;
 }
 
 .gallery_wall div {
@@ -262,6 +274,11 @@ a {
   flex-grow: 1;
 }
 
+b {
+  font-weight: bold;
+}
+
+/* Wall Framing */
 .wall_instance div {
   min-width: 100px;
   margin-bottom: 20px;
@@ -278,8 +295,11 @@ a {
   margin-left: 32%;
   margin-bottom: 1%;
   margin-top: 2%;
-  width: 53%;
+  width: 49%;
   text-align: right;
+}
+#div_wall2 img, iframe, video {
+  max-width: 90%;
 }
 
 #div_wall3 {
@@ -302,6 +322,9 @@ a {
   margin-bottom: 7%;
   margin-top: 4%;
   width: 62%;
+}
+#div_wall5 img {
+  max-width: 35%;
 }
 
 /* ANIMATIONS */
