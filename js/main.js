@@ -65,7 +65,7 @@ $('#vid_enter').get(0).onended = vid_enter_ended;
 function vid_enter_ended() {
   global_index = 0;
   $('#inside_audio').get(0).play();
-  $(vid_walls[global_index]).removeClass('hidden').get(0).play();
+  $(vid_walls[global_index]).removeClass('hidden');
   $(this).remove();
   $(div_walls[global_index]).addClass('appear').removeClass('hidden');
   $('#btn_left').addClass('enter').addClass('appear');
@@ -77,7 +77,7 @@ $('#btn_left').on('click', function () {
   mixpanel.track('btn_next_click', {'current_page': global_index});
   if (global_index+1 < vid_walls.length && !in_transition) {
     in_transition = true;
-    $(vid_walls[global_index]).addClass('hidden').get(0).pause();
+    $(vid_walls[global_index]).addClass('hidden');
     $(vid_transN_f[global_index]).removeClass('hidden').get(0).play();
     $(div_walls[global_index]).addClass('disappear').removeClass('appear');
   }
@@ -87,7 +87,7 @@ $('.vid_trans_f').each(function(index) {
   $(this).get(0).onended = function() {
     $(this).addClass('hidden');
     global_index++;
-    $(vid_walls[global_index]).removeClass('hidden').get(0).play();
+    $(vid_walls[global_index]).removeClass('hidden');
     $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     in_transition = false;
     $('#btn_right').removeClass('disappear').addClass('appear');
@@ -102,7 +102,7 @@ $('#btn_right').on('click', function () {
   mixpanel.track('btn_back_click', {'current_page': global_index});
   if (global_index-1 >= 0 && !in_transition) {
     in_transition = true;
-    $(vid_walls[global_index]).addClass('hidden').get(0).pause();
+    $(vid_walls[global_index]).addClass('hidden');
     $(vid_transN_r[global_index-1]).removeClass('hidden').get(0).play();
     $(div_walls[global_index]).removeClass('appear').addClass('disappear');
   };
@@ -112,7 +112,7 @@ $('.vid_trans_r').each(function(index) {
   $(this).get(0).onended = function() {
     $(this).addClass('hidden');
     global_index--;
-    $(vid_walls[global_index]).removeClass('hidden').get(0).play();
+    $(vid_walls[global_index]).removeClass('hidden');
     $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     in_transition = false;
     $('#btn_left').removeClass('disappear').addClass('appear');
