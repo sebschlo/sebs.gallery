@@ -239,7 +239,7 @@ a {
   margin-top: 0.5%;
   font-family: 'Nunito', sans-serif;
   font-weight: lighter;
-  font-size: 20px;
+  font-size: 16px;
 }
 
 .wall_instance {
@@ -250,7 +250,7 @@ a {
 .wall_instance::-webkit-scrollbar { width: 0 !important }
 
 .gallery_wall img {
-  max-width: 65%;
+  max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   overflow: hidden;
@@ -292,36 +292,31 @@ b {
 }
 
 #div_wall1 {
-  margin-left: 12%;
+  margin-left: 20%;
   margin-bottom: 3%;
   margin-top: 2%;
-  width: 56%;
+  width: 50%;
 }
 
 #div_wall2 {
   margin-left: 32%;
   margin-bottom: 1%;
   margin-top: 2%;
-  width: 49%;
-  text-align: right;
-}
-#div_wall2 img, #div_wall2 video {
-  max-width: 90%;
+  width: 50%;
 }
 
 #div_wall3 {
   margin-left: 37%;
   margin-bottom: 4%;
   margin-top: 2%;
-  width: 58%;
+  width: 50%;
 }
 
 #div_wall4 {
-  margin-left: 37%;
+  margin-left: 40%;
   margin-bottom: 0%;
   margin-top: 2%;
-  width: 53%;
-  text-align: right;
+  width: 45%;
 }
 
 #div_wall5 {
