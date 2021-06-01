@@ -14,7 +14,7 @@ html {
     color: #222;
     font-size: 1em;
     line-height: 1.4;
-    background-color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
 }
 
 /*
@@ -114,6 +114,17 @@ textarea {
    left: 0;
    width: 100%;
    height: 100%;
+}
+
+.fullscreen-bg_img {
+  position: absolute;
+  min-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fullscreen-bg_img-mobile {
+  left: -110%;
 }
 
 @media (min-aspect-ratio: 16/9) {
@@ -306,7 +317,7 @@ b {
 }
 
 #div_wall3 {
-  margin-left: 37%;
+  margin-left: 43%;
   margin-bottom: 4%;
   margin-top: 2%;
   width: 50%;
@@ -328,6 +339,7 @@ b {
 #div_wall5 img {
   max-width: 30%;
 }
+
 
 /* ANIMATIONS */
 .appear {
