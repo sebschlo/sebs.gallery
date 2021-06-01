@@ -99,9 +99,9 @@ $('#btn_left').on('click', function () {
 
 $('.vid_trans_f').each(function(index) {
   $(this).get(0).onended = function() {
-    $(this).addClass('hidden');
     global_index++;
     $(vid_walls[global_index]).removeClass('hidden');
+    $(this).addClass('hidden');
     $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     in_transition = false;
     $('#btn_right').removeClass('disappear').addClass('appear');
@@ -134,9 +134,9 @@ $('#btn_right').on('click', function () {
 
 $('.vid_trans_r').each(function(index) {
   $(this).get(0).onended = function() {
-    $(this).addClass('hidden');
     global_index--;
     $(vid_walls[global_index]).removeClass('hidden');
+    $(this).addClass('hidden');
     $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     in_transition = false;
     $('#btn_left').removeClass('disappear').addClass('appear');
@@ -172,6 +172,7 @@ window.mobileAndTabletcheck = function() {
 if (window.mobileAndTabletcheck()) {
   mixpanel.track('mobile_redirect');
   mobile_site = true;
+  console.log('mobile site');
 
   $('video').remove();
   $('audio').remove();
