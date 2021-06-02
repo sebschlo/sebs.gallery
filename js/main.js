@@ -52,9 +52,9 @@ function enter_site() {
     $('#intro_wall').remove();
     $(vid_walls[global_index]).addClass('appear').removeClass('hidden');
     $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
-    $('#btn_left').removeClass('disappear').addClass('appear');
     $('#btn_right').removeClass('disappear').addClass('appear');
-    $('#btn_right>a').css({'opacity':'0.5'});
+    $('#btn_left').removeClass('disappear').addClass('appear');
+    $('#btn_left>a').css({'opacity':'0.5'});
   } else if (global_index < 0) {
     $('#outside_audio').get(0).pause();
     $('#btn_play').remove();
@@ -81,14 +81,14 @@ function vid_enter_ended() {
 
 $('#btn_left').on('click', function () {
   mixpanel.track('btn_next_click', {'current_page': global_index});
-  if (mobile_site && global_index+1 < vid_walls.length) {
+  if (mobile_site && global_index-1 >= 0) {
     $(vid_walls[global_index]).removeClass('appear').addClass('disappear hidden');
     $(div_walls[global_index]).removeClass('appear').addClass('disappear hidden');
-    global_index++;
+    global_index--;
     $(vid_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     $('#btn_right>a').css({'opacity':'1.0'});
-    if (global_index == vid_walls.length - 1) {
+    if (global_index == 0) {
       $('#btn_left>a').css({'opacity':'0.5'});
     }
   } else if (global_index+1 < vid_walls.length && !in_transition) {
@@ -116,14 +116,14 @@ $('.vid_trans_f').each(function(index) {
 
 $('#btn_right').on('click', function () {
   mixpanel.track('btn_back_click', {'current_page': global_index});
-  if (mobile_site && global_index-1 >= 0) {
+  if (mobile_site && global_index+1 < vid_walls.length) {
     $(vid_walls[global_index]).removeClass('appear').addClass('disappear hidden');
     $(div_walls[global_index]).removeClass('appear').addClass('disappear hidden');
-    global_index--;
+    global_index++;
     $(vid_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
     $('#btn_left>a').css({'opacity':'1.0'});
-    if (global_index == 0) {
+    if (global_index == vid_walls.length - 1) {
       $('#btn_right>a').css({'opacity':'0.5'});
     }
   } else if (global_index-1 >= 0 && !in_transition) {
