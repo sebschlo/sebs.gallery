@@ -24,6 +24,7 @@ hash_intercept();
 
 // URL hash navigation intercept
 function hash_intercept() {
+  mixpanel.track('hash_intercepted');
   var page = window.location.hash.split('/')[0]
   var idx = hash_nav.findIndex(x => x == page);
   if (idx >= 0) {
@@ -33,6 +34,11 @@ function hash_intercept() {
 }
 
 function switch_to_index(index) {
+  mixpanel.track('switch_to_index', {
+    'current_page': global_index,
+    'target_page': index
+  });
+
   $('#outside_audio').remove();
   $('#btn_play').remove();
   $('#btn_enter').remove();
@@ -146,6 +152,7 @@ function update_nav_buttons() {
 
 $('.btn_painting').on('click', function() {
   var src = $(this).attr('src');
+  mixpanel.track('painting_entered', {'page': src});
   $(div_walls[global_index]).children('.wall_paintings').disappear();
   $(div_walls[global_index]).children('.wall_content').load(src).appear();
   $(div_walls[global_index]).scrollTop(0);
