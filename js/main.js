@@ -1,7 +1,19 @@
+// Extensions and helper funcs
+jQuery.fn.extend({
+  appear: function() {
+    return this.removeClass('disappear hidden').addClass('appear');
+  },
+  disappear: function() {
+    return this.removeClass('appear').addClass('disappear hidden');
+  }
+})
+
+// Global vars
 var vid_walls = ['#vid_wall1', '#vid_wall2', '#vid_wall3', '#vid_wall4', '#vid_wall5'];
 var vid_transN_f = ['#vid_trans1_f', '#vid_trans2_f', '#vid_trans3_f', '#vid_trans4_f'];
 var vid_transN_r = ['#vid_trans1_r', '#vid_trans2_r', '#vid_trans3_r', '#vid_trans4_r'];
-var div_walls = ['#div_wall1', '#div_wall2', '#div_wall3', '#div_wall4', '#div_wall5', ]
+var div_walls = ['#div_wall1', '#div_wall2', '#div_wall3', '#div_wall4', '#div_wall5'];
+var hash_nav = ["#art", "#eng", "#design", "#about", "#acks"];
 var global_index = -1;
 var in_transition = true;
 var muted = false;
@@ -9,17 +21,26 @@ var mobile_site = false;
 mixpanel.track('init');
 checkforVideo();
 
-jQuery.fn.extend({
-  // appear
-  appear: function() {
-    return this.removeClass('disappear hidden').addClass('appear');
-  },
+// URL hash navigation intercept
+var page = window.location.hash.split('/')[0]
+var idx = hash_nav.findIndex(x => x == page);
+switch_to_index(idx);
 
-  // disappear
-  disappear: function() {
-    return this.removeClass('appear').addClass('disappear hidden');
-  }
-})
+function switch_to_index(index) {
+  $('#outside_audio').remove();
+  $('#btn_play').remove();
+  $('#btn_enter').remove();
+  $('.loader').remove();
+  $('#vid_intro').remove();
+  $('#vid_enter').remove();
+
+  global_index = index;
+  // $('#inside_audio').get(0).play();
+  $(vid_walls[global_index]).appear();
+  $(div_walls[global_index]).appear();
+  update_nav_buttons();
+  in_transition = false;
+}
 
 // Intro Video Load State Check
 function checkforVideo() {
@@ -78,7 +99,10 @@ function enter_site() {
   }
 };
 
-$('#vid_enter').get(0).onended = vid_enter_ended;
+var enter_vid = $('#vid_enter').get(0);
+if (typeof enter_vid != "undefined") {
+  enter_vid.onended = vid_enter_ended;
+}
 
 function vid_enter_ended() {
   global_index = 0;
@@ -181,6 +205,7 @@ $('.vid_trans_f').each(function(index) {
     $(div_walls[global_index]).appear();
     in_transition = false;
     update_nav_buttons();
+    window.location.hash = hash_nav[global_index];
     mixpanel.track('vid_trans_f_end');
   };
 });
@@ -193,6 +218,7 @@ $('.vid_trans_r').each(function(index) {
     $(div_walls[global_index]).appear();
     in_transition = false;
     update_nav_buttons();
+    window.location.hash = hash_nav[global_index];
     mixpanel.track('vid_trans_r_end');
   };
 });
