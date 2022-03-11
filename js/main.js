@@ -43,7 +43,6 @@ function switch_to_index(index) {
   $(vid_walls[global_index]).disappear();
   $(div_walls[global_index]).disappear();
   global_index = index;
-  // $('#inside_audio').get(0).play();
   $(vid_walls[global_index]).appear();
   $(div_walls[global_index]).appear();
   update_nav_buttons();
