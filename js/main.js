@@ -161,12 +161,12 @@ $('#btn_mute').on('click', function() {
     $(this).get(0).muted = muted;
   })
   if (muted) {
-    $('.fa-volume-up').addClass('hidden');
-    $('.fa-volume-off').removeClass('hidden');
+    $('#mute_icon').addClass('hidden');
+    $('#unmute_icon').removeClass('hidden');
     mixpanel.track('btn_mute_on');
   } else {
-    $('.fa-volume-up').removeClass('hidden');
-    $('.fa-volume-off').addClass('hidden');
+    $('#mute_icon').removeClass('hidden');
+    $('#unmute_icon').addClass('hidden');
     mixpanel.track('btn_mute_off');
   }
 });
