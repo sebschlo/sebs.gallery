@@ -9,14 +9,26 @@ var mobile_site = false;
 mixpanel.track('init');
 checkforVideo();
 
+jQuery.fn.extend({
+  // appear
+  appear: function() {
+    return this.removeClass('disappear hidden').addClass('appear');
+  },
+
+  // disappear
+  disappear: function() {
+    return this.removeClass('appear').addClass('disappear hidden');
+  }
+})
+
 // Intro Video Load State Check
 function checkforVideo() {
   var b = setInterval(function() {
     var vidElement = $('#vid_intro').get(0);
     if(vidElement && vidElement.readyState >= 3){
         //Video is loaded
-        $('.loader').addClass('hidden');
-        $('#btn_play').removeClass('hidden');
+        $('.loader').disappear();
+        $('#btn_play').appear();
         clearInterval(b);
     }
   },100);
@@ -27,7 +39,7 @@ $('#btn_play').on('click', function () {
   // Play Button -> Start Intro Video
   $('#vid_intro').get(0).play();
   $('#outside_audio').get(0).play();
-  $('#btn_play').addClass('disappear');
+  $('#btn_play').disappear();
   window.setTimeout(show_enter_button, 1000);
   mixpanel.time_event('vid_intro_start');
 });
@@ -41,7 +53,7 @@ document.addEventListener('keypress', function(e){
 
 // Display Enter Button on Intro Vid End
 function show_enter_button() {
-  $('#btn_enter').removeClass('hidden').addClass('appear');
+  $('#btn_enter').appear();
   mixpanel.track('vid_intro_end');
 };
 
@@ -50,15 +62,15 @@ function enter_site() {
     global_index = 0;
     $('.centered_wrapper').remove();
     $('#intro_wall').remove();
-    $(vid_walls[global_index]).addClass('appear').removeClass('hidden');
-    $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
-    $('#btn_right').removeClass('disappear').addClass('appear');
-    $('#btn_left').removeClass('disappear').addClass('appear');
+    $(vid_walls[global_index]).appear();
+    $(div_walls[global_index]).appear();
+    $('#btn_right').appear();
+    $('#btn_left').appear();
     $('#btn_left>a').css({'opacity':'0.5'});
   } else if (global_index < 0) {
     $('#outside_audio').get(0).pause();
     $('#btn_play').remove();
-    $('#btn_enter').removeClass('appear').addClass('disappear');
+    $('#btn_enter').disappear();
     $('.loader').remove();
     $('#vid_intro').remove();
     $('#vid_enter').removeClass('hidden').get(0).play();
@@ -73,37 +85,40 @@ function vid_enter_ended() {
   $('#inside_audio').get(0).play();
   $(vid_walls[global_index]).removeClass('hidden');
   $(this).remove();
-  $(div_walls[global_index]).addClass('appear').removeClass('hidden');
-  $('#btn_left').addClass('enter').addClass('appear');
+  $(div_walls[global_index]).appear();
+  $('#btn_left').addClass('enter').appear();
   in_transition = false;
   mixpanel.track('vid_enter_end');
 };
 
+
+// Button handlers
+
 $('.btn_painting').on('click', function() {
   var src = $(this).attr('src');
-  $(div_walls[global_index]).children('.wall_paintings').removeClass('appear').addClass('disapper hidden');
-  $(div_walls[global_index]).children('.wall_content').load(src).removeClass('disappear hidden').addClass('appear');
-
-  $('.btn_nav').removeClass('appear').addClass('disappear hidden');
-  $('#btn_close').removeClass('disappear hidden').addClass('appear');
+  $(div_walls[global_index]).children('.wall_paintings').disappear();
+  $(div_walls[global_index]).children('.wall_content').load(src).appear();
+  $(div_walls[global_index]).scrollTop(0);
+  $('.btn_nav').disappear();
+  $('#btn_close').appear();
 });
 
 $('#btn_close').on('click', function() {
-  $(div_walls[global_index]).children('.wall_content').removeClass('appear').addClass('disappear hidden');
-  $(div_walls[global_index]).children('.wall_paintings').removeClass('disappear hidden').addClass('appear');
-  
-  $('.btn_nav').removeClass('disappear hidden').addClass('appear');
-  $('#btn_close').removeClass('appear').addClass('disappear hidden');
+  $(div_walls[global_index]).children('.wall_content').disappear();
+  $(div_walls[global_index]).children('.wall_paintings').appear();
+  $(div_walls[global_index]).scrollTop(0);
+  $('.btn_nav').appear();
+  $('#btn_close').disappear();
 });
 
 $('#btn_left').on('click', function () {
   mixpanel.track('btn_next_click', {'current_page': global_index});
   if (mobile_site && global_index-1 >= 0) {
-    $(vid_walls[global_index]).removeClass('appear').addClass('disappear hidden');
-    $(div_walls[global_index]).removeClass('appear').addClass('disappear hidden');
+    $(vid_walls[global_index]).disappear();
+    $(div_walls[global_index]).disappear();
     global_index--;
-    $(vid_walls[global_index]).removeClass('disappear hidden').addClass('appear');
-    $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
+    $(vid_walls[global_index]).appear();
+    $(div_walls[global_index]).appear();
     $('#btn_right>a').css({'opacity':'1.0'});
     if (global_index == 0) {
       $('#btn_left>a').css({'opacity':'0.5'});
@@ -112,20 +127,23 @@ $('#btn_left').on('click', function () {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden');
     $(vid_transN_f[global_index]).removeClass('hidden').get(0).play();
-    $(div_walls[global_index]).addClass('disappear').removeClass('appear');
+    $(div_walls[global_index]).disappear();
   }
 });
+
+
+// Transition handlers
 
 $('.vid_trans_f').each(function(index) {
   $(this).get(0).onended = function() {
     global_index++;
     $(vid_walls[global_index]).removeClass('hidden');
     $(this).addClass('hidden');
-    $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
+    $(div_walls[global_index]).appear();
     in_transition = false;
-    $('#btn_right').removeClass('disappear').addClass('appear');
+    $('#btn_right').appear();
     if (global_index == vid_walls.length - 1) {
-      $('#btn_left').removeClass('appear').addClass('disappear');
+      $('#btn_left').disappear();
     }
     mixpanel.track('vid_trans_f_end');
   };
@@ -134,11 +152,11 @@ $('.vid_trans_f').each(function(index) {
 $('#btn_right').on('click', function () {
   mixpanel.track('btn_back_click', {'current_page': global_index});
   if (mobile_site && global_index+1 < vid_walls.length) {
-    $(vid_walls[global_index]).removeClass('appear').addClass('disappear hidden');
-    $(div_walls[global_index]).removeClass('appear').addClass('disappear hidden');
+    $(vid_walls[global_index]).disappear();
+    $(div_walls[global_index]).disappear();
     global_index++;
-    $(vid_walls[global_index]).removeClass('disappear hidden').addClass('appear');
-    $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
+    $(vid_walls[global_index]).appear();
+    $(div_walls[global_index]).appear();
     $('#btn_left>a').css({'opacity':'1.0'});
     if (global_index == vid_walls.length - 1) {
       $('#btn_right>a').css({'opacity':'0.5'});
@@ -156,11 +174,11 @@ $('.vid_trans_r').each(function(index) {
     global_index--;
     $(vid_walls[global_index]).removeClass('hidden');
     $(this).addClass('hidden');
-    $(div_walls[global_index]).removeClass('disappear hidden').addClass('appear');
+    $(div_walls[global_index]).appear();
     in_transition = false;
-    $('#btn_left').removeClass('disappear').addClass('appear');
+    $('#btn_left').appear();
     if (global_index == 0) {
-      $('#btn_right').removeClass('appear').addClass('disappear');
+      $('#btn_right').disappear();
     }
     mixpanel.track('vid_trans_r_end');
   };
@@ -201,7 +219,7 @@ if (window.mobileAndTabletcheck()) {
   $('.loader').remove();
 
   $('#intro_wall').removeClass('hidden');
-  $('#btn_enter').removeClass('hidden').addClass('appear')
+  $('#btn_enter').appear();
   $('.centered_wrapper').css({'padding-right' : '40px'});
 
   $('.vid_wall').addClass('fullscreen-bg_img-mobile');
@@ -212,6 +230,6 @@ if (window.mobileAndTabletcheck()) {
     'padding-left' : '0px',
     'right' : '0px',
     'position' : 'unset' });
-  $('#btn_left').addClass('disappear');
-  $('#btn_right').addClass('disappear');
+  $('#btn_left').disappear();
+  $('#btn_right').disappear();
 }
