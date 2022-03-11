@@ -28,7 +28,7 @@ $('#btn_play').on('click', function () {
   $('#vid_intro').get(0).play();
   $('#outside_audio').get(0).play();
   $('#btn_play').addClass('disappear');
-  window.setTimeout(show_enter_button, 5000);
+  window.setTimeout(show_enter_button, 1000);
   mixpanel.time_event('vid_intro_start');
 });
 $('#btn_enter').on('click', enter_site);
@@ -78,6 +78,23 @@ function vid_enter_ended() {
   in_transition = false;
   mixpanel.track('vid_enter_end');
 };
+
+$('.btn_painting').on('click', function() {
+  var src = $(this).attr('src');
+  $(div_walls[global_index]).children('.wall_paintings').removeClass('appear').addClass('disapper hidden');
+  $(div_walls[global_index]).children('.wall_content').load(src).removeClass('disappear hidden').addClass('appear');
+
+  $('.btn_nav').removeClass('appear').addClass('disappear hidden');
+  $('#btn_close').removeClass('disappear hidden').addClass('appear');
+});
+
+$('#btn_close').on('click', function() {
+  $(div_walls[global_index]).children('.wall_content').removeClass('appear').addClass('disappear hidden');
+  $(div_walls[global_index]).children('.wall_paintings').removeClass('disappear hidden').addClass('appear');
+  
+  $('.btn_nav').removeClass('disappear hidden').addClass('appear');
+  $('#btn_close').removeClass('appear').addClass('disappear hidden');
+});
 
 $('#btn_left').on('click', function () {
   mixpanel.track('btn_next_click', {'current_page': global_index});

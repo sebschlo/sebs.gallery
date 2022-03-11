@@ -190,6 +190,13 @@ textarea {
   top: 50%;
 }
 
+#btn_close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  color: white;
+}
+
 .corner-buttons {
   position: fixed;
   width: 80px;

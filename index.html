@@ -1,227 +1,219 @@
 <!doctype html>
 <html class="no-js" lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <title>Sebastian Schloesser</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-
-        <!-- <link rel="manifest" href="site.webmanifest"> -->
-        <link rel="apple-touch-icon" href="icon.png">
-        <!-- Place favicon.ico in the root directory -->
-
-        <link rel="stylesheet" href="css/normalize.css">
-        <link rel="stylesheet" href="css/main.css">
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
-        <link href="https://fonts.googleapis.com/css?family=Nunito:200" rel="stylesheet">
-        <!-- start Mixpanel --><script type="text/javascript">(function(e,a){if(!a.__SV){var b=window;try{var c,l,i,j=b.location,g=j.hash;c=function(a,b){return(l=a.match(RegExp(b+"=([^&]*)")))?l[1]:null};g&&c(g,"state")&&(i=JSON.parse(decodeURIComponent(c(g,"state"))),"mpeditor"===i.action&&(b.sessionStorage.setItem("_mpcehash",g),history.replaceState(i.desiredHash||"",e.title,j.pathname+j.search)))}catch(m){}var k,h;window.mixpanel=a;a._i=[];a.init=function(b,c,f){function e(b,a){var c=a.split(".");2==c.length&&(b=b[c[0]],a=c[1]);b[a]=function(){b.push([a].concat(Array.prototype.slice.call(arguments,
-0)))}}var d=a;"undefined"!==typeof f?d=a[f]=[]:f="mixpanel";d.people=d.people||[];d.toString=function(b){var a="mixpanel";"mixpanel"!==f&&(a+="."+f);b||(a+=" (stub)");return a};d.people.toString=function(){return d.toString(1)+".people (stub)"};k="disable time_event track track_pageview track_links track_forms register register_once alias unregister identify name_tag set_config reset people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user".split(" ");
-for(h=0;h<k.length;h++)e(d,k[h]);a._i.push([b,c,f])};a.__SV=1.2;b=e.createElement("script");b.type="text/javascript";b.async=!0;b.src="undefined"!==typeof MIXPANEL_CUSTOM_LIB_URL?MIXPANEL_CUSTOM_LIB_URL:"file:"===e.location.protocol&&"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//)?"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js":"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";c=e.getElementsByTagName("script")[0];c.parentNode.insertBefore(b,c)}})(document,window.mixpanel||[]);
-mixpanel.init("bc3e9f81e1bf85213ae6ac2745238a65");</script><!-- end Mixpanel -->
-    </head>
-    <body>
-        <!--[if lte IE 9]>
-            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
-        <![endif]-->
-
-        <!-- Add your site or application content here -->
-
-        <!-- The Audio -->
-        <audio loop class="audio" id="outside_audio" src="video/audio_outside.mp3"></audio>
-        <audio loop class="audio" id="inside_audio" src="video/audio_inside.mp3"></audio>
-
-        <!-- The video -->
-        <div class="fullscreen-bg">
-          <img id="intro_wall" class="vid_wall fullscreen-bg_img hidden" src="img/intro_poster.png">
-
-          <video muted loop preload="auto" id="vid_intro" class="fullscreen-bg_video" poster="img/intro_poster.png">
-            <source src="video/intro.mp4" type="video/mp4">
-          </video>
-
-          <video preload="auto" id="vid_enter" class="fullscreen-bg_video hidden audio">
-            <source src="video/enter.mp4" type="video/mp4">
-          </video>
-
-          <img id="vid_wall1" class="vid_wall fullscreen-bg_img hidden" src="img/wall_1.png" alt="">
-
-          <video preload="auto" id="vid_trans1_f" class="vid_trans_f fullscreen-bg_video hidden">
-            <source src="video/trans1_f.mp4" type="video/mp4">
-          </video>
-
-          <video preload="auto" id="vid_trans1_r" class="vid_trans_r fullscreen-bg_video hidden">
-            <source src="video/trans1_r.mp4" type="video/mp4">
-          </video>
-
-          <img id="vid_wall2" class="vid_wall fullscreen-bg_img hidden" src="img/wall_2.png" alt="">
-
-          <video preload="auto" id="vid_trans2_f" class="vid_trans_f fullscreen-bg_video hidden">
-            <source src="video/trans2_f.mp4" type="video/mp4">
-          </video>
-
-          <video preload="auto" id="vid_trans2_r" class="vid_trans_r fullscreen-bg_video hidden">
-            <source src="video/trans2_r.mp4" type="video/mp4">
-          </video>
-
-          <img id="vid_wall3" class="vid_wall fullscreen-bg_img hidden" src="img/wall_3.png" alt="">
-
-          <video preload="auto" id="vid_trans3_f" class="vid_trans_f fullscreen-bg_video hidden">
-            <source src="video/trans3_f.mp4" type="video/mp4">
-          </video>
-
-          <video preload="auto" id="vid_trans3_r" class="vid_trans_r fullscreen-bg_video hidden">
-            <source src="video/trans3_r.mp4" type="video/mp4">
-          </video>
-
-          <img id="vid_wall4" class="vid_wall fullscreen-bg_img hidden" src="img/wall_4.png" alt="">
-
-          <video preload="auto" id="vid_trans4_f" class="vid_trans_f fullscreen-bg_video hidden">
-            <source src="video/trans4_f.mp4" type="video/mp4">
-          </video>
-
-          <video preload="auto" id="vid_trans4_r" class="vid_trans_r fullscreen-bg_video hidden">
-            <source src="video/trans4_r.mp4" type="video/mp4">
-          </video>
-
-          <img id="vid_wall5" class="vid_wall fullscreen-bg_img hidden" src="img/wall_5.png" alt="">
-        </div>
-
-
-        <!-- The Intro Bar -->
-        <div class="centered_wrapper">
-          <span class="centered"><div class="loader"></div></span>
-          <span class="centered"><a href="#" id="btn_play" class="round-button hidden">
-              <i class="fa fa-play fa-2x"></i>
-          </a></span>
-          <span class="centered"><a href="#" id="btn_enter" class="round-button hidden">
-            <i class="fa fa-arrow-up fa-2x"></i>
-          </a></span>
-        </div>
-
-        <!-- The Corner Buttons -->
-        <div class="corner-buttons">
-          <span><a href="mailto:hey@sebs.gallery" class="round-button">
-            <i class="fa fa-envelope fa-2x"></i>
-          </a></span>
-          <span><a href="#" id="btn_mute" class="round-button">
-              <i class="fa fa-volume-up fa-2x"></i>
-              <i class="fa fa-volume-off fa-2x hidden"></i>
-          </a></span>
-        </div>
-
-        <!-- The Navigation buttons -->
-        <div class="centered_wrapper">
-          <span class="btn_nav" id="btn_up"><a href="#" class="round-button">
-              <i class="fa fa-arrow-up fa-2x"></i>
-          </a></span>
-          <span class="btn_nav" id="btn_down"><a href="#" class="round-button">
-            <i class="fa fa-arrow-down fa-2x"></i>
-          </a></span>
-        </div>
-
-        <span id="btn_left" class="btn_nav centered"><a href="#" class="round-button">
-          <i class="fa fa-arrow-left fa-2x"></i>
-        </a></span>
-
-        <span id="btn_right" class="btn_nav centered"><a href="#" class="round-button">
-          <i class="fa fa-arrow-right fa-2x"></i>
-        </a></span>
-
-        <!-- The Walls -->
-        <div class="gallery_wall">
-
-
-          <div id="div_wall1" class="wall_instance hidden">
-            <div>
-              <h2>Cuerpo exquisito</h2>
-            </div>
-            <div>
-              <p>
-                In collaboration with <a href="http://jamiedenburg.com/" target="_blank">Jamie Denburg Habie</a>
-              </p>
-              <p>
-                Cuerpo exquisito is an exploration of bodies in space during the pandemic: how has our sense of self been reconfigured by the urgent call to maintain creatures—is not unlike the notion of the collective body during the pandemic: never have we been more aware of how our bodies can affect (and infect) others. While social distancing has created a sense of isolation, Cuerpo exquisito focuses on the possibilities for interaction within this new world, by inviting visitors to complete the works with their reflections, interactions and movements in space.
-              </p>
-              <img src='img/ce/1.jpeg' alt='1'>
-              <img src='img/ce/2.jpeg' alt='2'>
-              <img src='img/ce/3.jpeg' alt='3'>
-              <img src='img/ce/4.jpeg' alt='4'>
-              <img src='img/ce/5.jpeg' alt='5'>
-              <img src='img/ce/6.jpeg' alt='6'>
-              <img src='img/ce/7.jpeg' alt='7'>
-              <img src='img/ce/8.jpeg' alt='8'>
-              <img src='img/ce/9.jpeg' alt='9'>
-              <img src='img/ce/10.jpeg' alt='10'>
-            </div>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Sebastian Schloesser</title>
+  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- <link rel="manifest" href="site.webmanifest"> -->
+  <link rel="apple-touch-icon" href="icon.png">
+  <!-- Place favicon.ico in the root directory -->
+  
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200" rel="stylesheet">
+  <script type="text/javascript">
+    (function(f,b){if(!b.__SV){var e,g,i,h;window.mixpanel=b;b._i=[];b.init=function(e,f,c){function g(a,d){var b=d.split(".");2==b.length&&(a=a[b[0]],d=b[1]);a[d]=function(){a.push([d].concat(Array.prototype.slice.call(arguments,0)))}}var a=b;"undefined"!==typeof c?a=b[c]=[]:c="mixpanel";a.people=a.people||[];a.toString=function(a){var d="mixpanel";"mixpanel"!==c&&(d+="."+c);a||(d+=" (stub)");return d};a.people.toString=function(){return a.toString(1)+".people (stub)"};i="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" ");
+    for(h=0;h<i.length;h++)g(a,i[h]);var j="set set_once union unset remove delete".split(" ");a.get_group=function(){function b(c){d[c]=function(){call2_args=arguments;call2=[c].concat(Array.prototype.slice.call(call2_args,0));a.push([e,call2])}}for(var d={},e=["get_group"].concat(Array.prototype.slice.call(arguments,0)),c=0;c<j.length;c++)b(j[c]);return d};b._i.push([e,f,c])};b.__SV=1.2;e=f.createElement("script");e.type="text/javascript";e.async=!0;e.src="undefined"!==typeof MIXPANEL_CUSTOM_LIB_URL?
+    MIXPANEL_CUSTOM_LIB_URL:"file:"===f.location.protocol&&"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//)?"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js":"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";g=f.getElementsByTagName("script")[0];g.parentNode.insertBefore(e,g)}})(document,window.mixpanel||[]);
+    
+    // Enabling the debug mode flag is useful during implementation,
+    // but it's recommended you remove it for production
+    mixpanel.init('bc3e9f81e1bf85213ae6ac2745238a65', {debug: false}); 
+    mixpanel.track('Sign up');
+  </script>
+  
+</head>
+<body>
+  <!--[if lte IE 9]>
+    <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+    
+    <!-- Add your site or application content here -->
+    
+    <!-- The Audio -->
+    <audio loop class="audio" id="outside_audio" src="video/audio_outside.mp3"></audio>
+    <audio loop class="audio" id="inside_audio" src="video/audio_inside.mp3"></audio>
+    
+    <!-- The video -->
+    <div class="fullscreen-bg">
+      <img id="intro_wall" class="vid_wall fullscreen-bg_img hidden" src="img/intro_poster.png">
+      
+      <video muted loop preload="auto" id="vid_intro" class="fullscreen-bg_video" poster="img/intro_poster.png">
+        <source src="video/intro.mp4" type="video/mp4">
+      </video>
+      
+      <video preload="auto" id="vid_enter" class="fullscreen-bg_video hidden audio">
+        <source src="video/enter.mp4" type="video/mp4">
+      </video>
+      
+      <img id="vid_wall1" class="vid_wall fullscreen-bg_img hidden" src="img/wall_1.png" alt="">
+      
+      <video preload="auto" id="vid_trans1_f" class="vid_trans_f fullscreen-bg_video hidden">
+        <source src="video/trans1_f.mp4" type="video/mp4">
+      </video>
+      
+      <video preload="auto" id="vid_trans1_r" class="vid_trans_r fullscreen-bg_video hidden">
+        <source src="video/trans1_r.mp4" type="video/mp4">
+      </video>
+      
+      <img id="vid_wall2" class="vid_wall fullscreen-bg_img hidden" src="img/wall_2.png" alt="">
+      
+      <video preload="auto" id="vid_trans2_f" class="vid_trans_f fullscreen-bg_video hidden">
+        <source src="video/trans2_f.mp4" type="video/mp4">
+      </video>
+      
+      <video preload="auto" id="vid_trans2_r" class="vid_trans_r fullscreen-bg_video hidden">
+        <source src="video/trans2_r.mp4" type="video/mp4">
+      </video>
+      
+      <img id="vid_wall3" class="vid_wall fullscreen-bg_img hidden" src="img/wall_3.png" alt="">
+      
+      <video preload="auto" id="vid_trans3_f" class="vid_trans_f fullscreen-bg_video hidden">
+        <source src="video/trans3_f.mp4" type="video/mp4">
+      </video>
+      
+      <video preload="auto" id="vid_trans3_r" class="vid_trans_r fullscreen-bg_video hidden">
+        <source src="video/trans3_r.mp4" type="video/mp4">
+      </video>
+      
+      <img id="vid_wall4" class="vid_wall fullscreen-bg_img hidden" src="img/wall_4.png" alt="">
+      
+      <video preload="auto" id="vid_trans4_f" class="vid_trans_f fullscreen-bg_video hidden">
+        <source src="video/trans4_f.mp4" type="video/mp4">
+      </video>
+      
+      <video preload="auto" id="vid_trans4_r" class="vid_trans_r fullscreen-bg_video hidden">
+        <source src="video/trans4_r.mp4" type="video/mp4">
+      </video>
+      
+      <img id="vid_wall5" class="vid_wall fullscreen-bg_img hidden" src="img/wall_5.png" alt="">
+    </div>
+    
+    
+    <!-- The Intro Bar -->
+    <div class="centered_wrapper">
+      <span class="centered"><div class="loader"></div></span>
+      <span class="centered"><a href="#" id="btn_play" class="round-button hidden">
+        <i class="fa fa-play fa-2x"></i>
+      </a></span>
+      <span class="centered"><a href="#" id="btn_enter" class="round-button hidden">
+        <i class="fa fa-arrow-up fa-2x"></i>
+      </a></span>
+    </div>
+    
+    <!-- The Corner Buttons -->
+    <div class="corner-buttons">
+      <span><a href="mailto:hey@sebs.gallery" class="round-button">
+        <i class="far fa-envelope fa-2x"></i>
+      </a></span>
+      <span><a href="#" id="btn_mute" class="round-button">
+        <i class="fas fa-volume-up fa-2x"></i>
+        <i class="fas fa-volume-off fa-2x hidden"></i>
+      </a></span>
+    </div>
+    
+    <!-- The Navigation buttons -->
+    <span id="btn_left" class="btn_nav centered"><a href="#" class="round-button">
+      <i class="fa fa-arrow-left fa-2x"></i>
+    </a></span>
+    
+    <span id="btn_right" class="btn_nav centered"><a href="#" class="round-button">
+      <i class="fa fa-arrow-right fa-2x"></i>
+    </a></span>
+    
+    <!-- The Walls -->
+    <div class="gallery_wall">
+      <span class="">
+        <a href="#" id="btn_close" class="round-button hidden">
+        <i class="fa fa-times fa-2x"></i>
+      </a></span> 
+      
+      <div id="div_wall1" class="wall_instance hidden">
+        <div class="wall_content hidden"></div>
+        <div class="wall_paintings">
+          <h1>Art Shows</h1>
           </div>
           
-          
-          <div id="div_wall2" class="wall_instance hidden">
-            <div>
-              <h2>MemSculpt</h2>
-            </div>
-            <div>
-              <img src='img/mem_side.jpeg' alt="">
-              <p>
-                MemSculpt is a device that captures the unspoken, abstract, and most salient features of a moment, mapping them to the physical shape it finds itself in. Sculpting a particular shape and allowing it to absorb the environment forges a visceral link between form and content. The device will then reproduce the colors, sounds, temperature, and any other sensation it is able to perceive at a later time when placed in the corresponding shape. In this way, users can navigate their memories through the artifact’s manifold physical configurations. Similar and transitional shapes will coalesce memories, creating a smooth, abstract landscape of sensory experience. The user might even struggle to achieve the same exact shape again, capturing the essence of what it is to remember, and to redefine memories with each recall.
-              </p>
-              <p><a href="img/MemorySculpt.pdf" rel="noopener noreferrer" target="_blank">Read full paper.</a></p>
-              <img src='img/mem_house.jpeg' alt="">
-              <img src='img/mem_combo.jpeg' alt="">
-            </div>
+          <div>
+            <h2>Cuerpo exquisito</h2>
+            <a href="#" class="btn_painting" src="content/cuerpo_exquisito.html">
+              <img src='img/ce/1.jpeg'>
+            </a>  
           </div>
           
-
-          <div id="div_wall3" class="wall_instance hidden">
-            <div>
-              <h2>Mechanopy</h2>
-            </div>
-            <div>
-              <img src='img/mpy_gallery.jpeg' alt="">
-              <p>Mechanopy is an interactive installation created for <b>Orpheus and Eurydice: Electromechanical Redux,</b> a unique collaboration of IK and ModLab with Opera Philadelphia composer-in-residence Lembit Beecher, and the Curtis Insititue of Music. Produced by Simon Kim, Mark Yim, and Lembit Beecher and hosted at the Slought Foundation.</p>
-                <a href="https://www.design.upenn.edu/architecture/graduate/events/orpheus-and-eurydice-electromechanical-redux" rel="noopener noreferrer" target="_blank">Read more here.</a>
-                <p></p>
-                <a href="https://player.vimeo.com/video/117354199" rel="noopener noreferrer" target="_blank">View video.</a>
-              <video autoplay loop muted preload="auto">
-                <source src="img/mpy_descend.mov" type="video/mp4">
-              </video>
-              <img src='img/mpy_eza.jpg' alt="">
-              <p></p>
-            </div>
-          </div>
-
-
-          <div id="div_wall4" class="wall_instance hidden">
-            <div>
-              <h2>About</h2>
-            </div>
-            <div>
-              <p>
-                Sebastian Schloesser is a multidisciplinary observer and creator, employing engineering and artistic practice to explore human experience. Particularly interested in interfaces and information architecture, Schloesser envisions a world beyond the screen, the filesystem, the query…A place where humans interact organically with computational environments, returning to embodied existence while enjoying the boons of the digital age. How can we leverage the mind’s expansive spatial capabilities in an increasingly 2-dimensional world? How are our current interfacial architectures enmeshed with political and ideological structures, and how do they frame our interactions with “the commons” and each other? Seeking to bridge disciplines, Schloesser conducts this inquiry across institutions, projects, and collaborations, as well as through independent experimentation and contemplation.
-              </p>
-            </div>
+          <div>
+            <h2>Orpheus and Eurydice Electromechanical Redux</h2>
+            <a class="btn_painting" src="content/orpheus_eurydice.html">
+              <img src='img/mpy_gallery.jpeg'>
+            </a>
           </div>
           
-          
-          <div id="div_wall5" class="wall_instance hidden">
-            <div>
-              <h2>Thanks for visiting Seb's gallery!</h2>
-            </div>
-            <div>
-              <img src='img/sculpture.jpeg' alt="">
-              <p><a href="mailto:info@sebs.gallery">info@sebs.gallery</a></p>
-              <p><a href="https://www.linkedin.com/in/sschloesser">LinkedIn</a></p>
-              <p>Many thanks to Sofia Sinibaldi and the <a href="https://www.instagram.com/explore/locations/1967213726839619/united-states/san-francisco-california/low-rence/?hl=en" rel="noopener noreferrer" target="_blank">Low Rence Gallery</a> for lending the space.</p>
-            </div>
+        </div>
+      </div>
+      
+      
+      <div id="div_wall2" class="wall_instance hidden">
+        <div class="wall_content hidden"></div>
+        <div class="wall_paintings">
+          <div>
+            <h1>Engineering</h1>
+          </div>
+          <div>
+            <h2>MemSculpt</h2>
+            <a class="btn_painting" src="content/memsculpt.html">
+              <img src='img/mem_side.jpeg'>
+            </a>  
           </div>
         </div>
-        <!--END WALL CONTENT-->
-
-        <script src="js/vendor/modernizr-3.5.0.min.js"></script>
-        <script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
-        <script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js" integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+" crossorigin="anonymous"></script>
-        <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.2.1.min.js"><\/script>')</script>
-        <script src="js/plugins.js"></script>
-        <script src="js/main.js"></script>
-    </body>
-</html>
+      </div>
+      
+      
+      <div id="div_wall3" class="wall_instance hidden">
+        <div class="wall_content hidden"></div>
+        <div class="wall_paintings">
+          <div>
+            <h1>Design</h1>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="div_wall4" class="wall_instance hidden">
+        <h1>About</h1>
+        <p>
+          Sebastian Schloesser is a multidisciplinary observer and creator, employing engineering and artistic practice to explore human experience. Particularly interested in interfaces and information architecture, Schloesser envisions a world beyond the screen, the filesystem, the query…A place where humans interact organically with computational environments, returning to embodied existence while enjoying the boons of the digital age. How can we leverage the mind’s expansive spatial capabilities in an increasingly 2-dimensional world? How are our current interfacial architectures enmeshed with political and ideological structures, and how do they frame our interactions with “the commons” and each other? Seeking to bridge disciplines, Schloesser conducts this inquiry across institutions, projects, and collaborations, as well as through independent experimentation and contemplation.
+        </p>
+        <p></p>
+        <h2>Contact</h2>
+        <p><a href="mailto:info@sebs.gallery">info@sebs.gallery</a></p>
+        <p><a href="https://www.linkedin.com/in/sschloesser">LinkedIn</a></p>
+      </div>
+      
+      
+      <div id="div_wall5" class="wall_instance hidden">
+        <div>
+          <h2>Thanks for visiting Seb's gallery!</h2>
+        </div>
+        <div>
+          <img src='img/sculpture.jpeg' alt="">
+          <p>Many thanks to the <a href="https://www.instagram.com/explore/locations/1967213726839619/united-states/san-francisco-california/low-rence/?hl=en" rel="noopener noreferrer" target="_blank">Low Rence Gallery</a> for lending the gallery space to create this site.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!--END WALL CONTENT-->
+    
+    <script src="js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+    <script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js" integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+" crossorigin="anonymous"></script>
+    <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.2.1.min.js"><\/script>')</script>
+    <script src="js/plugins.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+  </html>
+  
