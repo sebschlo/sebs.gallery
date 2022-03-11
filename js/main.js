@@ -34,7 +34,7 @@ function checkforVideo() {
   },100);
 }
 
-// Button Listeners
+// Intro Stage Button Listeners
 $('#btn_play').on('click', function () {
   // Play Button -> Start Intro Video
   $('#vid_intro').get(0).play();
@@ -92,7 +92,19 @@ function vid_enter_ended() {
 };
 
 
-// Button handlers
+// Main stage button listeners
+function update_nav_buttons() {
+  if (global_index == vid_walls.length - 1) {
+    $('#btn_left').disappear();
+    $('#btn_right').appear();
+  } else if (global_index == 0) {
+    $('#btn_left').appear();
+    $('#btn_right').disappear();
+  } else {
+    $('#btn_left').appear();
+    $('#btn_right').appear();
+  }
+}
 
 $('.btn_painting').on('click', function() {
   var src = $(this).attr('src');
@@ -107,8 +119,8 @@ $('#btn_close').on('click', function() {
   $(div_walls[global_index]).children('.wall_content').disappear();
   $(div_walls[global_index]).children('.wall_paintings').appear();
   $(div_walls[global_index]).scrollTop(0);
-  $('.btn_nav').appear();
   $('#btn_close').disappear();
+  update_nav_buttons();
 });
 
 $('#btn_left').on('click', function () {
@@ -119,34 +131,12 @@ $('#btn_left').on('click', function () {
     global_index--;
     $(vid_walls[global_index]).appear();
     $(div_walls[global_index]).appear();
-    $('#btn_right>a').css({'opacity':'1.0'});
-    if (global_index == 0) {
-      $('#btn_left>a').css({'opacity':'0.5'});
-    }
   } else if (global_index+1 < vid_walls.length && !in_transition) {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden');
     $(vid_transN_f[global_index]).removeClass('hidden').get(0).play();
     $(div_walls[global_index]).disappear();
   }
-});
-
-
-// Transition handlers
-
-$('.vid_trans_f').each(function(index) {
-  $(this).get(0).onended = function() {
-    global_index++;
-    $(vid_walls[global_index]).removeClass('hidden');
-    $(this).addClass('hidden');
-    $(div_walls[global_index]).appear();
-    in_transition = false;
-    $('#btn_right').appear();
-    if (global_index == vid_walls.length - 1) {
-      $('#btn_left').disappear();
-    }
-    mixpanel.track('vid_trans_f_end');
-  };
 });
 
 $('#btn_right').on('click', function () {
@@ -157,30 +147,11 @@ $('#btn_right').on('click', function () {
     global_index++;
     $(vid_walls[global_index]).appear();
     $(div_walls[global_index]).appear();
-    $('#btn_left>a').css({'opacity':'1.0'});
-    if (global_index == vid_walls.length - 1) {
-      $('#btn_right>a').css({'opacity':'0.5'});
-    }
   } else if (global_index-1 >= 0 && !in_transition) {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden');
     $(vid_transN_r[global_index-1]).removeClass('hidden').get(0).play();
     $(div_walls[global_index]).removeClass('appear').addClass('disappear');
-  };
-});
-
-$('.vid_trans_r').each(function(index) {
-  $(this).get(0).onended = function() {
-    global_index--;
-    $(vid_walls[global_index]).removeClass('hidden');
-    $(this).addClass('hidden');
-    $(div_walls[global_index]).appear();
-    in_transition = false;
-    $('#btn_left').appear();
-    if (global_index == 0) {
-      $('#btn_right').disappear();
-    }
-    mixpanel.track('vid_trans_r_end');
   };
 });
 
@@ -198,6 +169,32 @@ $('#btn_mute').on('click', function() {
     $('.fa-volume-off').addClass('hidden');
     mixpanel.track('btn_mute_off');
   }
+});
+
+
+// Transition handlers
+$('.vid_trans_f').each(function(index) {
+  $(this).get(0).onended = function() {
+    global_index++;
+    $(vid_walls[global_index]).removeClass('hidden');
+    $(this).addClass('hidden');
+    $(div_walls[global_index]).appear();
+    in_transition = false;
+    update_nav_buttons();
+    mixpanel.track('vid_trans_f_end');
+  };
+});
+
+$('.vid_trans_r').each(function(index) {
+  $(this).get(0).onended = function() {
+    global_index--;
+    $(vid_walls[global_index]).removeClass('hidden');
+    $(this).addClass('hidden');
+    $(div_walls[global_index]).appear();
+    in_transition = false;
+    update_nav_buttons();
+    mixpanel.track('vid_trans_r_end');
+  };
 });
 
 // HANDLE MOBILE

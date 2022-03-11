@@ -284,15 +284,6 @@ a {
   width: 80% !important;
 }
 
-.gallery_wall img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  overflow: hidden;
-  padding-bottom: 15px;
-  padding-top: 15px;
-}
-
 .gallery_wall video, .gallery_wall iframe {
   width: 100%;
   padding-bottom: 15px;
@@ -309,6 +300,29 @@ a {
   align-items: flex-start;
   justify-content: flex-start;
   flex-grow: 1;
+}
+
+.gallery_wall img {
+  object-fit: contain;
+  overflow: hidden;
+}
+
+.wall_content img {
+  max-width: 100%;
+  max-height: 100%;
+  padding-bottom: 15px;
+  padding-top: 15px;
+}
+
+.wall_paintings img {
+  max-width: 60%;
+  max-height: 60%;
+  padding-bottom: 5px;
+  padding-top: 5px;
+}
+
+.wall_paintings h3 {
+  margin-bottom: 0px;
 }
 
 b {
