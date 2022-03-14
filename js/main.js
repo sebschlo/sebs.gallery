@@ -131,7 +131,7 @@ function vid_enter_ended() {
 function update_nav_buttons() {
   $('.bottom-navigator i').css({'opacity' : '0.3'});
   $('.bottom-navigator').appear();
-  $('.bottom-navigator').find('i').eq(4-global_index).css({'opacity':'1.0'});
+  $('.bottom-navigator').find('i').eq(global_index).css({'opacity':'1.0'});
 
   // Arrow buttons
   if (mobile_site) {
