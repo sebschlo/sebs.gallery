@@ -34,6 +34,10 @@ function hash_intercept() {
 }
 
 function switch_to_index(index) {
+  if (in_transition) {
+    return
+  }
+
   mixpanel.track('switch_to_index', {
     'current_page': global_index,
     'target_page': index
