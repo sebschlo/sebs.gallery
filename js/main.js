@@ -246,6 +246,7 @@ window.mobileAndTabletcheck = function() {
 if (window.mobileAndTabletcheck()) {
   mixpanel.track('mobile_redirect');
   mobile_site = true;
+  in_transition = false;
   console.log('mobile site');
 
   $('video').remove();
@@ -264,4 +265,5 @@ if (window.mobileAndTabletcheck()) {
 
   $('.vid_wall').addClass('fullscreen-bg_img-mobile');
   $('.wall_instance').addClass('wall_instance_mobile');
+  hash_intercept();
 }
