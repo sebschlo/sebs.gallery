@@ -15,7 +15,7 @@ var vid_transN_r = ['#vid_trans1_r', '#vid_trans2_r', '#vid_trans3_r', '#vid_tra
 var div_walls = ['#div_wall1', '#div_wall2', '#div_wall3', '#div_wall4', '#div_wall5'];
 var hash_nav = ["#art", "#eng", "#design", "#about", "#acks"];
 var global_index = -1;
-var in_transition = true;
+var in_transition = false;
 var muted = false;
 var mobile_site = false;
 mixpanel.track('init');
@@ -28,7 +28,6 @@ function hash_intercept() {
   var page = window.location.hash.split('/')[0]
   var idx = hash_nav.findIndex(x => x == page);
   if (idx >= 0) {
-    $('#intro_wall').remove();
     switch_to_index(idx);
   }
 }
@@ -43,6 +42,7 @@ function switch_to_index(index) {
     'target_page': index
   });
 
+  $('#intro_wall').remove();
   $('#outside_audio').remove();
   $('#btn_play').remove();
   $('#btn_enter').remove();
