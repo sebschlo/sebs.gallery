@@ -6,11 +6,11 @@
   <title>Sebastian Schloesser</title>
   <meta name="description" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
+
   <!-- <link rel="manifest" href="site.webmanifest"> -->
   <link rel="apple-touch-icon" href="icon.png">
   <!-- Place favicon.ico in the root directory -->
-  
+
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/main.css">
   <script src="https://kit.fontawesome.com/5ef84c1e5a.js" crossorigin="anonymous"></script>
@@ -19,80 +19,80 @@
     (function(f,b){if(!b.__SV){var e,g,i,h;window.mixpanel=b;b._i=[];b.init=function(e,f,c){function g(a,d){var b=d.split(".");2==b.length&&(a=a[b[0]],d=b[1]);a[d]=function(){a.push([d].concat(Array.prototype.slice.call(arguments,0)))}}var a=b;"undefined"!==typeof c?a=b[c]=[]:c="mixpanel";a.people=a.people||[];a.toString=function(a){var d="mixpanel";"mixpanel"!==c&&(d+="."+c);a||(d+=" (stub)");return d};a.people.toString=function(){return a.toString(1)+".people (stub)"};i="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" ");
     for(h=0;h<i.length;h++)g(a,i[h]);var j="set set_once union unset remove delete".split(" ");a.get_group=function(){function b(c){d[c]=function(){call2_args=arguments;call2=[c].concat(Array.prototype.slice.call(call2_args,0));a.push([e,call2])}}for(var d={},e=["get_group"].concat(Array.prototype.slice.call(arguments,0)),c=0;c<j.length;c++)b(j[c]);return d};b._i.push([e,f,c])};b.__SV=1.2;e=f.createElement("script");e.type="text/javascript";e.async=!0;e.src="undefined"!==typeof MIXPANEL_CUSTOM_LIB_URL?
     MIXPANEL_CUSTOM_LIB_URL:"file:"===f.location.protocol&&"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//)?"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js":"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";g=f.getElementsByTagName("script")[0];g.parentNode.insertBefore(e,g)}})(document,window.mixpanel||[]);
-    
+
     // Enabling the debug mode flag is useful during implementation,
     // but it's recommended you remove it for production
-    mixpanel.init('bc3e9f81e1bf85213ae6ac2745238a65', {debug: false}); 
+    mixpanel.init('bc3e9f81e1bf85213ae6ac2745238a65', {debug: false});
     mixpanel.track('Sign up');
   </script>
-  
+
 </head>
 <body>
   <!--[if lte IE 9]>
     <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
     <![endif]-->
-    
+
     <!-- Add your site or application content here -->
-    
+
     <!-- The Audio -->
     <audio loop class="audio" id="outside_audio" src="video/audio_outside.mp3"></audio>
     <audio loop class="audio" id="inside_audio" src="video/audio_inside.mp3"></audio>
-    
+
     <!-- The video -->
     <div class="fullscreen-bg">
       <img id="intro_wall" class="vid_wall fullscreen-bg_img hidden" src="img/intro_poster.png">
-      
+
       <video muted loop preload="auto" id="vid_intro" class="fullscreen-bg_video" poster="img/intro_poster.png">
         <source src="video/intro.mp4" type="video/mp4">
       </video>
-      
+
       <video preload="auto" id="vid_enter" class="fullscreen-bg_video hidden audio">
         <source src="video/enter.mp4" type="video/mp4">
       </video>
-      
+
       <img id="vid_wall1" class="vid_wall fullscreen-bg_img hidden" src="img/wall_1.png" alt="">
-      
+
       <video preload="auto" id="vid_trans1_f" class="vid_trans_f fullscreen-bg_video hidden">
         <source src="video/trans1_f.mp4" type="video/mp4">
       </video>
-      
+
       <video preload="auto" id="vid_trans1_r" class="vid_trans_r fullscreen-bg_video hidden">
         <source src="video/trans1_r.mp4" type="video/mp4">
       </video>
-      
+
       <img id="vid_wall2" class="vid_wall fullscreen-bg_img hidden" src="img/wall_2.png" alt="">
-      
+
       <video preload="auto" id="vid_trans2_f" class="vid_trans_f fullscreen-bg_video hidden">
         <source src="video/trans2_f.mp4" type="video/mp4">
       </video>
-      
+
       <video preload="auto" id="vid_trans2_r" class="vid_trans_r fullscreen-bg_video hidden">
         <source src="video/trans2_r.mp4" type="video/mp4">
       </video>
-      
+
       <img id="vid_wall3" class="vid_wall fullscreen-bg_img hidden" src="img/wall_3.png" alt="">
-      
+
       <video preload="auto" id="vid_trans3_f" class="vid_trans_f fullscreen-bg_video hidden">
         <source src="video/trans3_f.mp4" type="video/mp4">
       </video>
-      
+
       <video preload="auto" id="vid_trans3_r" class="vid_trans_r fullscreen-bg_video hidden">
         <source src="video/trans3_r.mp4" type="video/mp4">
       </video>
-      
+
       <img id="vid_wall4" class="vid_wall fullscreen-bg_img hidden" src="img/wall_4.png" alt="">
-      
+
       <video preload="auto" id="vid_trans4_f" class="vid_trans_f fullscreen-bg_video hidden">
         <source src="video/trans4_f.mp4" type="video/mp4">
       </video>
-      
+
       <video preload="auto" id="vid_trans4_r" class="vid_trans_r fullscreen-bg_video hidden">
         <source src="video/trans4_r.mp4" type="video/mp4">
       </video>
-      
+
       <img id="vid_wall5" class="vid_wall fullscreen-bg_img hidden" src="img/wall_5.png" alt="">
     </div>
-    
+
     <!-- The Intro Bar -->
     <div class="centered_wrapper">
       <span class="centered"><div class="loader"></div></span>
@@ -103,7 +103,7 @@
         <i class="fa fa-arrow-up fa-2x"></i>
       </a></span>
     </div>
-    
+
     <!-- The Corner Menu -->
     <div class="corner-buttons">
       <span><a href="mailto:hey@sebs.gallery" class="round-button">
@@ -127,29 +127,70 @@
       </a></span>
       <span><a href="#4" class="round-button rb-small" onclick="switch_to_index(4);">
       </a></span>
-    </div> 
-  
+    </div>
+
     <!-- The Navigation buttons -->
     <span id="btn_left" class="btn_nav centered"><a href="#" class="round-button">
       <i class="fa fa-arrow-left fa-2x"></i>
     </a></span>
-    
+
     <span id="btn_right" class="btn_nav centered"><a href="#" class="round-button">
       <i class="fa fa-arrow-right fa-2x"></i>
     </a></span>
-    
+
     <!-- The Walls -->
     <div class="gallery_wall">
       <span class="btn_close_span">
         <a href="#" id="btn_close" class="round-button hidden">
         <i class="fa-solid fa-xmark fa-2x"></i>
-      </a></span> 
-      
+      </a></span>
+
       <div id="div_wall1" class="wall_instance hidden">
         <div class="wall_content hidden"></div>
         <div class="wall_paintings">
-          <h1>Art Shows</h1>
-          
+          <h1>Sebastian Schloesser</h1>
+          <br>
+          <h1>PORTFOLIO</h1>
+          <h2>Spatial Interfaces linking Body, World, and Data</h2>
+          <br>
+          <p>
+          Sebastian Schloesser is a multidisciplinary observer and creator, employing engineering and artistic practice to explore human experience. Particularly interested in interfaces and information architecture, Schloesser envisions a world beyond the screen, the filesystem, the query…A place where humans interact organically with computational environments, returning to embodied existence while enjoying the boons of the digital age. How can we leverage the mind’s expansive spatial capabilities in an increasingly 2-dimensional world? How are our current interfacial architectures enmeshed with political and ideological structures, and how do they frame our interactions with “the commons” and each other? Seeking to bridge disciplines, Schloesser conducts this inquiry across institutions, projects, and collaborations, as well as through independent experimentation and contemplation.
+          </p>
+          <p>
+          I have contextualized my work in terms of 3 kinds of interfaces between the entities of Body, World and Data. This framework has proven useful to better study the stakeholders of a project and their interactions. Each interface type is displayed on the following walls of the gallery going left.
+          </p>
+          <br>
+          <p><a href="mailto:hi@sebs.gallery">hi@sebs.gallery</a></p>
+          <p><a href="https://www.linkedin.com/in/sschloesser">LinkedIn</a></p>
+        </div>
+      </div>
+
+
+      <div id="div_wall2" class="wall_instance hidden">
+        <div class="wall_content hidden"></div>
+        <div class="wall_paintings">
+          <h1>Body &lt;&gt; Data</h1>
+          <div>
+            <h3>MemorySculpt</h3>
+            <a class="btn_painting" src="content/memsculpt.html">
+              <img src='img/mem_side.jpeg'>
+            </a>
+          </div>
+
+          <div>
+            <h3>Sebs.gallery (this site)</h3>
+            <a class="btn_painting" src="content/memsculpt.html">
+              <img src='img/mem_side.jpeg'>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="div_wall3" class="wall_instance hidden">
+        <div class="wall_content hidden"></div>
+        <div class="wall_paintings">
+          <h1>Body &lt;&gt; World</h1>
+
           <div>
             <h3>Subjetivo Furtivo</h3>
             <a class="btn_painting" src="content/subjetivo_furtivo.html">
@@ -161,31 +202,43 @@
             <h3>Cuerpo exquisito</h3>
             <a href="#" class="btn_painting" src="content/cuerpo_exquisito.html">
               <img src='img/ce/1.jpeg'>
-            </a>  
+            </a>
           </div>
-          
+
+          <div>
+            <h3>Modulith</h3>
+            <a class="btn_painting" src="content/modulith.html">
+              <img src="img/modulith/1.jpeg">
+            </a>
+          </div>
+
           <div>
             <h3>Orpheus and Eurydice: Electromechanical Redux</h3>
             <a class="btn_painting" src="content/orpheus_eurydice.html">
               <img src='img/mpy_gallery.jpeg'>
             </a>
           </div>
-        </div>
-      </div>
-      
-      
-      <div id="div_wall2" class="wall_instance hidden">
-        <div class="wall_content hidden"></div>
-        <div class="wall_paintings">
-          <h1>Engineering</h1>
 
           <div>
-            <h3>MemSculpt</h3>
-            <a class="btn_painting" src="content/memsculpt.html">
-              <img src='img/mem_side.jpeg'>
-            </a>  
+            <h3>Satellite Pack</h3>
+            <a class="btn_painting" src="content/orpheus_eurydice.html">
+              <img src='img/mpy_gallery.jpeg'>
+            </a>
           </div>
 
+          <div>
+            <h3>Concepts</h3>
+            <a class="btn_painting" src="content/orpheus_eurydice.html">
+              <img src='img/mpy_gallery.jpeg'>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="div_wall4" class="wall_instance hidden">
+        <div class="wall_content hidden"></div>
+        <div class="wall_paintings">
+          <h1>Data &lt;&gt; World</h1>
           <div>
             <h3>Robockey</h3>
             <a class="btn_painting" src="content/robockey.html">
@@ -201,34 +254,8 @@
           </div>
         </div>
       </div>
-      
-      <div id="div_wall3" class="wall_instance hidden">
-        <div class="wall_content hidden"></div>
-        <div class="wall_paintings">
-          <h1>Design</h1>
-          
-          <div>
-            <h3>Modulith</h3>
-            <a class="btn_painting" src="content/modulith.html">
-              <img src="img/modulith/1.jpeg">
-            </a>
-          </div>
 
-        </div>
-      </div>
-      
-      <div id="div_wall4" class="wall_instance hidden">
-        <h1>About</h1>
-        <p>
-          Sebastian Schloesser is a multidisciplinary observer and creator, employing engineering and artistic practice to explore human experience. Particularly interested in interfaces and information architecture, Schloesser envisions a world beyond the screen, the filesystem, the query…A place where humans interact organically with computational environments, returning to embodied existence while enjoying the boons of the digital age. How can we leverage the mind’s expansive spatial capabilities in an increasingly 2-dimensional world? How are our current interfacial architectures enmeshed with political and ideological structures, and how do they frame our interactions with “the commons” and each other? Seeking to bridge disciplines, Schloesser conducts this inquiry across institutions, projects, and collaborations, as well as through independent experimentation and contemplation.
-        </p>
-        <p></p>
-        <h1>Contact</h1>
-        <p><a href="mailto:hi@sebs.gallery">hi@sebs.gallery</a></p>
-        <p><a href="https://www.linkedin.com/in/sschloesser">LinkedIn</a></p>
-      </div>
-      
-      
+
       <div id="div_wall5" class="wall_instance hidden">
         <div>
           <h1>Thanks for visiting Seb's gallery!</h1>
@@ -239,9 +266,9 @@
         </div>
       </div>
     </div>
-    
+
     <!--END WALL CONTENT-->
-    
+
     <script src="js/vendor/modernizr-3.5.0.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
     <script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js" integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+" crossorigin="anonymous"></script>
@@ -250,4 +277,3 @@
     <script src="js/main.js"></script>
   </body>
   </html>
-  
