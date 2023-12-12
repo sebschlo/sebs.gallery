@@ -1,0 +1,24 @@
+# Modulith
+
+## Motivation
+
+I see furniture as the ultimate spatial affordance, guiding and inviting a person to use a space in a particular way. I am fascinated by the dynamics of social gatherings in homes, and I find that couches often fail provide what I consider to be a successful social nexus. In particular, I noticed that people standing and sitting can not easily interact, which is a common scenario at a party. This brought about a concept with the following guiding ideas:
+- Allow people to sit/lounge at a height such that they can comfortably talk to someone standing
+- Allow people to face many different directions, both inward and outward
+- Adapt to meet the needs of the room or the situation
+- Never unintentionally shift or fall apart through normal operation
+- No sharp edges capable of hurting someone
+- Faceted, padded edges it can also serve as a backrest for people sitting on the floor
+- Provide storage, an essential in NYC
+
+## Process
+As my foray into furniture design, I had to learn everything from scratch, including woodworking and upholstery. After learning as much as possible from YouTube, I set out to build a prototype, using a welded metal frame as the base, with additional wooden structures, nylon webbing, foam, and fabric. I designed a modular mechanism the reconfigure the backrest cushions and floating table to redirect the affordances of the couch. I then sewed the covers for the cushions and side panels, using foam as well so it’s comfortably padded on all user-facing surfaces. 
+
+## Learning
+I lived with the couch in my room for about 6 months and I believe all the design considerations were satisfied by the prototype. The biggest learnings were in the fabrication processes and would do things differently to improve affordability, time, and durability, were this to be built as a final product. I learned that the square foam in the cushions was not very comfortable, so I would either make the cushions slightly angled, or use softer foam so a back can sink into it better. 
+
+![2](img/modulith/2.jpeg)
+![3](img/modulith/3.jpeg)
+![4](img/modulith/4.jpeg)
+![5](img/modulith/5.jpeg)
+![6](img/modulith/6.jpeg)

@@ -1,0 +1,29 @@
+# Cuerpo Exquisito
+
+## Vision
+
+This was a collaboration with Jamie Denburg. We set out to create a set of sculptures together for a show at the Meson Panza Verde Gallery in Antigua, Guatemala.
+
+Cuerpo exquisito is an exploration of bodies in space during the pandemic: how has our sense of self been reconfigured by the urgent call to maintain creatures—is not unlike the notion of the collective body during the pandemic: never have we been more aware of how our bodies can affect (and infect) others. While social distancing has created a sense of isolation, Cuerpo exquisito focuses on the possibilities for interaction within this new world, by inviting visitors to complete the works with their reflections, interactions and movements in space.
+
+## Role
+
+Co-artist. We collaborated equally on all stages of the project.
+In collaboration with [Jamie Denburg Habie](http://jamiedenburg.com/)
+
+## Process
+We started out with several zoom conversations leading up to production time, where we discussed the ideas that were prevalent in our minds, and how we might bring them together to form a concept. Slowly it took shape and when we met in Antigua, Guatemala to work on it, we had several brainstorming sessions with sketching and quick prototyping. Once the concept was solid, there was a strong emphasis in 3D modeling and VR simulation to ensure the reflections would work properly in a space. Then we set out to search for artisans and craftspeople who could manufacture the designs. Once we found good people, we worked very closely with them to ensure the exact form and finish we envisioned was achieved. We also coordinated between them and a glass supplier to ensure the final sculptures were ready within our tight timeline. We then produced all supplementary materials, such as texts, placards, flyers for the opening, and worked with a photographer to get the pieces documented.
+
+## Learning
+Opening night was a success and about half of the pieces sold throughout the show. What I took away from this experience was the power of a good collaboration. Jamie and I were on the same page throughout the process and really experienced a synergistic flow working together. It was then truly rewarding to later discuss the work with her crit group from her UCLA MFA, and experience what they got out of the work. One of my more cohesive art projects, it left me wanting to delve deeper into sculpture and conceptual work.
+
+![1](img/ce/1.jpeg)
+![2](img/ce/2.jpeg)
+![3](img/ce/3.jpeg)
+![4](img/ce/4.jpeg)
+![5](img/ce/5.jpeg)
+![6](img/ce/6.jpeg)
+![7](img/ce/7.jpeg)
+![8](img/ce/8.jpeg)
+![9](img/ce/9.jpeg)
+![10](img/ce/10.jpeg)

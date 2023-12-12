@@ -357,6 +357,20 @@ a {
   max-width: 60%;
 }
 
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table, th, td {
+  border: 1px solid black;
+}
+
+th, td {
+  padding: 8px;
+  text-align: left;
+}
+
 b {
   font-weight: bold;
 }
@@ -398,7 +412,7 @@ b {
   margin-left: 43%;
   margin-bottom: 4%;
   margin-top: 2%;
-  width: 50%;
+  width: 45%;
 }
 
 #div_wall4 {

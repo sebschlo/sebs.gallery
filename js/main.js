@@ -158,7 +158,12 @@ $('.btn_painting').on('click', function() {
   var src = $(this).attr('src');
   mixpanel.track('painting_entered', {'page': src});
   $(div_walls[global_index]).children('.wall_paintings').disappear();
-  $(div_walls[global_index]).children('.wall_content').load(src).appear();
+  $.get(src, function(markdown) {
+    var html = marked.parse(markdown);
+    $(div_walls[global_index]).children('.wall_content').html(html).appear();
+  }).fail(function(error) {
+    console.error('Error fetching markdown:', error);
+  })
   $(div_walls[global_index]).scrollTop(0);
   $('.btn_nav').disappear();
   $('.bottom-navigator').disappear();
