@@ -13,7 +13,7 @@ var vid_walls = ['#vid_wall1', '#vid_wall2', '#vid_wall3', '#vid_wall4', '#vid_w
 var vid_transN_f = ['#vid_trans1_f', '#vid_trans2_f', '#vid_trans3_f', '#vid_trans4_f'];
 var vid_transN_r = ['#vid_trans1_r', '#vid_trans2_r', '#vid_trans3_r', '#vid_trans4_r'];
 var div_walls = ['#div_wall1', '#div_wall2', '#div_wall3', '#div_wall4', '#div_wall5'];
-var hash_nav = ["#art", "#eng", "#design", "#about", "#acks"];
+var hash_nav = ["#0", "#1", "#2", "#3", "#4"];
 var global_index = -1;
 var in_transition = false;
 var muted = false;
@@ -133,9 +133,9 @@ function vid_enter_ended() {
 
 // Main stage button listeners
 function update_nav_buttons() {
-  $('.bottom-navigator i').css({'opacity' : '0.3'});
+  $('.bottom-navigator span').css({'opacity' : '0.4'});
   $('.bottom-navigator').appear();
-  $('.bottom-navigator').find('i').eq(global_index).css({'opacity':'1.0'});
+  $('.bottom-navigator').find('span').eq(global_index).css({'opacity':'1.0'});
 
   // Arrow buttons
   if (mobile_site) {
