@@ -1,6 +1,6 @@
 # Modulith
 
-## Motivation
+## Vision
 
 I see furniture as the ultimate spatial affordance, guiding and inviting a person to use a space in a particular way. I am fascinated by the dynamics of social gatherings in homes, and I find that couches often fail provide what I consider to be a successful social nexus. In particular, I noticed that people standing and sitting can not easily interact, which is a common scenario at a party. This brought about a concept with the following guiding ideas:
 - Allow people to sit/lounge at a height such that they can comfortably talk to someone standing

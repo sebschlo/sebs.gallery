@@ -1,6 +1,6 @@
 # Robockey
 
-## Motivation
+## Vision
 
 This project was part of the Mechatronics class at Penn, where about 30 teams of 3 or 4 people compete by creating autonomous hockey-playing wheeled robots. There is an IR constellation placed above the rink, which is observed by a Wii remote camera at the top of the robots so they can localize themselves, and an IR emitting puck is on the ground, which the robots can pursue using IR sensors on their periphery. The entire process of designing, building and testing 3 robots–2 players and a goalie–all occurred in a 4 week period.
 

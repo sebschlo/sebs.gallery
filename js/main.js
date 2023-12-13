@@ -1,3 +1,5 @@
+$.ajaxSetup({ cache: false });
+
 // Show and hide scroll fold border
 function checkBorderForViewports() {
   $('.wall_instance').each(function() {
@@ -23,8 +25,6 @@ jQuery.fn.extend({
     return this.removeClass('appear').addClass('disappear hidden');
   }
 })
-
-$.ajaxSetup({ cache: false });
 
 // Global vars
 var vid_walls = ['#vid_wall1', '#vid_wall2', '#vid_wall3', '#vid_wall4', '#vid_wall5'];
@@ -172,6 +172,7 @@ function update_nav_buttons() {
   }
 }
 
+// Enter project page
 $('.btn_painting').on('click', function() {
   var src = $(this).attr('src');
   mixpanel.track('painting_entered', {'page': src});
@@ -189,6 +190,7 @@ $('.btn_painting').on('click', function() {
   $('#btn_close').appear();
 });
 
+// Leave project page
 $('#btn_close').on('click', function() {
   $(div_walls[global_index]).children('.wall_content').disappear();
   $(div_walls[global_index]).children('.wall_paintings').appear();
@@ -197,6 +199,7 @@ $('#btn_close').on('click', function() {
   update_nav_buttons();
 });
 
+// Navigation and utility buttons
 $('#btn_left').on('click', function () {
   mixpanel.track('btn_next_click', {'current_page': global_index});
   if (global_index+1 < vid_walls.length && !in_transition) {

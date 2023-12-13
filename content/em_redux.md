@@ -1,6 +1,6 @@
 # Orpheus and Eurydice: Electromechanical Redux
 
-## Motivation
+## Vision
 
 Orpheus and Eurydice: Electromechanical Redux** was a unique collaboration of IK and ModLab with Opera Philadelphia composer-in-residence Lembit Beecher, and the Curtis Institute of Music. Produced by Simon Kim, Mark Yim, and Lembit Beecher and hosted at the Slought Foundation. Our team was tasked with creating a dynamic set for the scene where Eurydice is bitten by a snake and passes to the Underworld.
 

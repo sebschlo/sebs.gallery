@@ -1,5 +1,5 @@
 # MemorySculpt
-<div class="image-carousel">
+<div class="image_carousel">
     <img src="../img/mem_side.jpeg">
     <img src="../img/mem_house.jpeg">
 </div>
