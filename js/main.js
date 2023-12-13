@@ -1,12 +1,30 @@
+// Show and hide scroll fold border
+function checkBorderForViewports() {
+  $('.wall_instance').each(function() {
+    if ($(this).scrollTop() + $(this).innerHeight() >= ($(this)[0].scrollHeight - 10)) {
+      $(this).css('border-bottom', 'none'); // Remove the border when scrolled to the bottom
+    } else {
+      $(this).css('border-bottom', '1px solid rgb(0, 0, 0, 0.3)'); // Add the border back when not at the bottom
+    }
+  });
+} 
+checkBorderForViewports()
+$('.wall_instance').on('scroll', function() {
+  checkBorderForViewports();
+});
+
 // Extensions and helper funcs
 jQuery.fn.extend({
   appear: function() {
+    checkBorderForViewports();
     return this.removeClass('disappear hidden').addClass('appear');
   },
   disappear: function() {
     return this.removeClass('appear').addClass('disappear hidden');
   }
 })
+
+$.ajaxSetup({ cache: false });
 
 // Global vars
 var vid_walls = ['#vid_wall1', '#vid_wall2', '#vid_wall3', '#vid_wall4', '#vid_wall5'];
@@ -161,6 +179,7 @@ $('.btn_painting').on('click', function() {
   $.get(src, function(markdown) {
     var html = marked.parse(markdown);
     $(div_walls[global_index]).children('.wall_content').html(html).appear();
+    checkBorderForViewports();
   }).fail(function(error) {
     console.error('Error fetching markdown:', error);
   })
