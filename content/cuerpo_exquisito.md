@@ -29,4 +29,4 @@ Opening night was a success and about half of the pieces sold throughout the sho
 ![7](img/ce_7.jpeg)
 ![8](img/ce_8.jpeg)
 ![9](img/ce_9.jpeg)
-![10](img/ce/10.jpeg)
+![10](img/ce_10.jpeg)

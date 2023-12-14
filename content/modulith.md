@@ -17,8 +17,8 @@ As my foray into furniture design, I had to learn everything from scratch, inclu
 ## Learning
 I lived with the couch in my room for about 6 months and I believe all the design considerations were satisfied by the prototype. The biggest learnings were in the fabrication processes and would do things differently to improve affordability, time, and durability, were this to be built as a final product. I learned that the square foam in the cushions was not very comfortable, so I would either make the cushions slightly angled, or use softer foam so a back can sink into it better. 
 
-![2](img/modulith/2.jpeg)
-![3](img/modulith/3.jpeg)
-![4](img/modulith/4.jpeg)
-![5](img/modulith/5.jpeg)
-![6](img/modulith/6.jpeg)
+![2](img/modulith_2.jpeg)
+![3](img/modulith_3.jpeg)
+![4](img/modulith_4.jpeg)
+![5](img/modulith_5.jpeg)
+![6](img/modulith_6.jpeg)

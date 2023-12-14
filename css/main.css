@@ -343,6 +343,7 @@ a {
 
 .wall_paintings img {
   max-width: 60%;
+  width: 60%;
   max-height: 60%;
   margin-bottom: 5px;
   margin-top: 5px;
