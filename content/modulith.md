@@ -23,15 +23,19 @@ First I set out to define the concept and design through sketching.
 As my foray into furniture design, I had to learn everything from scratch, including woodworking and upholstery. After learning as much as possible from YouTube, I set out to build a prototype, using a welded metal frame as the base, with additional wooden structures, nylon webbing, foam, and fabric. I designed a modular mechanism to reconfigure the backrest cushions and floating table, allowing the user to modify the directional affordances of the couch. I then sewed the covers for the cushions and side panels, using foam as well so it’s comfortably padded on all user-facing surfaces. 
 
 <div class="image_carousel">
+    <img src="img/modulith_p1.jpeg">
+    <img src="img/modulith_p2.jpeg">
+    <img src="img/modulith_p5.jpeg">
+</div>
+<div class="image_carousel">
+    <img src="img/modulith_p3.jpeg">
+    <img src="img/modulith_p4.jpeg">
+</div>
+<div class="image_carousel">
     <img src="img/modulith_proc.jpeg">
     <img src="img/modulith_proc_2.jpeg">
     <img src="img/modulith_proc_5.jpeg">
     <img src="img/modulith_proc_6.jpeg">
-</div>
-
-<div class="image_carousel">
-    <img src="img/modulith_proc_3.jpeg">
-    <img src="img/modulith_proc_4.jpeg">
 </div>
 
 Then I transported the couch to my home and lived with it for about 6 months. Throughout that time I made notes of what things worked and which didn't, gearing up for a second prototype, or simply collecting learnings for the next design.
