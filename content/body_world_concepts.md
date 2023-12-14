@@ -5,3 +5,10 @@
 | Lovelace dimmer   | In a communal room, it is often hard to negotiate when it is time to go to bed. Who turns off the light at the end?                      | I propose a system where each bed in the room is outfitted with a button that dims the light proportionally to the total amount of beds. By the time the last person pressed the light is fully off. This both serves as a practical way to turn off the light, but also to subtly communicate to others when an increasing number of residents is going to sleep. |
 | Laptop ergonomics | Part of the issue with the desk is simply that it’s the universal work station. We should be alternating between various positions throughout the work day.       | Develop a series of alternative furniture to work in unusual positions.                                                            |
 | Social conveyor   | At a dinner party on a long table, one is stuck with the same couple conversation partners.                                              | A table that rotates around itself both seating and the table surface, such that throughout the night, you are facing different individuals. The people next to you remain constant, giving some sense of security.   |
+
+
+![](img/conc_conveyor_table.png)
+![](img/conc_mycelial.png)
+![](img/conc_renegade.png)
+![](img/conc_laptop_1.png)
+![](img/conc_laptop_2.png)
