@@ -2,14 +2,14 @@
 
 ## Vision
 
-We set out to produce an autonomous system capable of navigating in the ocean to sample data at various depths. We focused on keeping cost to a minimum, such that a large fleet of these robots could be produced to survey a large area. The system needs to be able to remain out at sea for long periods of time and be resistant to saltwater, inclement weather, large waves, and wildlife. 
+We set out to produce an autonomous system capable of navigating in the ocean to sample data at various depths. We focused on keeping cost to a minimum, such that a large fleet of these robots could be produced to survey a large area. The system would need to remain out at sea for long periods of time and resist saltwater, inclement weather, waves, and wildlife. 
 
 ## Role
 
 We all collaborated equally in a team of 4. I focused a bit more on fabrication and software.
 
 ## Process
-Leveraging all the lab and shop space in the engineering building was essential. Due to the cost of the project we did some fundraising and were lucky to become finalists for the Intel Cornell Cup, which came with a grant and an opportunity to take the project to Orlando for their competition. First we created a detailed parametric model in SolidWorks of the system. Then we wrote physics simulations in MATLAB to prove that the craft would flip itself back up thanks to a buoy system we designed. Then we proceeded to build the prototype, which we took several times to the nearby Schuylkill river for testing, which provided invaluable feedback about our system. To test the flip-back system we took it to the pool at the fitness center and used ropes to flip it and observe its ability to recover. 
+Leveraging all the lab and shop space in the engineering building was essential. As a shop supervisor and the TA of the Integrated Product Design class, I had access to all the machinery we needed. Due to the cost of the project we did some fundraising and were lucky to become finalists for the Intel Cornell Cup, which came with a grant and an opportunity to compete against other projects in Orlando. First, we created a detailed parametric SolidWorks model of the system. Then we wrote physics simulations in MATLAB to prove that the craft would remain upright thanks to a buoy system we designed. Then we built several prototypes and took them to the fitness center pool and the nearby Schuylkill river for testing. 
 
 
 `Fabrication process`
@@ -49,7 +49,7 @@ Leveraging all the lab and shop space in the engineering building was essential.
 
 
 ## Learning
-This was a year long, ambitious project, full of surprises, challenges and lessons. In particular, sourcing parts was a challenging aspect we hadn’t faced directly in our classwork projects. Waterproofing components is also an incredibly challenging task, especially if there are any moving parts involved. Redesigning and simplifying our waterproof box which housed the electronics was an essential component to the project’s success. 
+This was an ambitious year-long project full of lessons, challenges and surprises. In particular, sourcing parts was an aspect we hadn’t faced directly in our classwork before. Waterproofing components was also an incredibly challenging task. Redesigning and simplifying our waterproof box housing the electronics was an essential component to the project’s success. 
  <div class="image_carousel">
     <img src='img/sparc_presentation.jpeg' alt="">
     <img src='img/sparc_cornell.jpeg' alt="">

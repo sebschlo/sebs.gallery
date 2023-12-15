@@ -2,17 +2,18 @@
 
 ## Vision
 
-I see furniture as the ultimate spatial affordance, guiding and inviting a person to use a space in a particular way. I am fascinated by the dynamics of social gatherings in homes, and I find that couches often fail to provide what I consider to be a successful social nexus. In particular, I noticed that people standing and sitting can not easily interact, which is a common scenario at a party. This brought about a concept with the following guiding ideas:
-- Allow people to sit/lounge at a height such that they can comfortably talk to someone standing
-- Allow people to face many different directions, both inward and outward
-- Adapt to meet the needs of the room or the situation
-- Never unintentionally shift or fall apart through normal operation
-- No sharp edges capable of hurting someone
-- Faceted, padded edges it can also serve as a backrest for people sitting on the floor
-- Provide storage, an essential in NYC
+I see furniture as the ultimate spatial affordance, inviting a person to use a space in a particular way. I am fascinated by the dynamics of social gatherings, both in private and public settings, and I find that seating arrangements often fail to serve as the social nexus they aspire to be. For instance, people standing and sitting cannot easily interact. Sectionals prevent face to face interactions, and instead place people far away from each other at uncomfortable angles. I decided to develop a concept guided by the following requirements:
+- Allows people to sit/lounge at a height such that they can comfortably talk to someone standing
+- Allows people to face many different directions, both inward and outward
+- Adapts to meet the needs of the room or the situation
+- Never unintentionally shifts or falls apart
+- Has no sharp edges capable of hurting someone
+- Provides storage, an essential in NYC
+- Is padded everywhere so people on the floor can use it as a backrest
+
 
 ## Process
-First I set out to define the concept and design through sketching.
+First I set out to define its form through sketching.
 
 <div class="image_carousel">
     <img src="img/modulith_sketch.png">
@@ -46,7 +47,13 @@ Then I transported the couch to my home and lived with it for about 6 months. Th
 </div>
 
 ## Learning
-I lived with the couch in my room for about 6 months and I believe all the design considerations were satisfied by the prototype. The biggest learnings were in the fabrication processes and would do things differently to improve affordability, time, and durability, were this to be built as a final product. I learned that the square foam in the cushions was not very comfortable, so I would either make the cushions slightly angled, or use softer foam so a back can sink into it better. 
+- The biggest learnings were in the fabrication processes. Were this to become a final product, I would do things differently to improve cost, build time, and durability. 
+- The foam I used in the cushions was too rigid. I would either make the cushions slightly angled, or use softer foam on the top edge so you can sink into it. Placing throw pillows at the angle between the cushions and the couch top also made it more comfortable.
+- Having many people interact with it organically, I was surprised to see the various configurations in which people would gather on and around it. The feeling of being perched on an elevated platform together with someone is rather intimate, so it worked for a bedroom, but perhaps would not be ideal for a living room.
+- The sliding pull-out bench should have been on rails to prevent sideways motion.
+- Every 2 weeks or so, I would change the configuration of the cushions and it invigorated the entire room with a completely new feel
+- The table attachment was essential, for either a laptop or placing drinks
+
 
 ![2](img/modulith_2.jpeg)
 ![3](img/modulith_3.jpeg)
