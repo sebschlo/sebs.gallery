@@ -1,7 +1,7 @@
 # Robockey
 
 <div class="image_carousel">
-    <img src='img/rky_fleet.jpeg' alt="">
+    <img src='img/rky_fleet.jpg' alt="">
 </div>
 
 ## Vision
