@@ -1,7 +1,7 @@
 # MemorySculpt
 <div class="image_carousel">
-    <img src="../img/mem_side.jpeg">
-    <img src="../img/mem_house.jpeg">
+    <img src="img/mem_side.jpeg">
+    <img src="img/mem_house.jpeg">
 </div>
 
 ## Vision
@@ -10,25 +10,25 @@ We propose a tangible device to help trigger a stronger sense of nostalgia durin
 ## Process
 
 <div class="image_carousel">
-    <img src="../img/mem_sketch_1.png">
-    <img src="../img/mem_sketch_2.png">
-    <img src="../img/mem_sketch_3.png">
+    <img src="img/mem_sketch_1.png">
+    <img src="img/mem_sketch_2.png">
+    <img src="img/mem_sketch_3.png">
 </div>
 
 Embedding an object with the ability to sense its own shape is a challenging task. Our first approach was to place several flex sensors throughout a mass of silicone. The flexibility of the material would allow the user to manipulate it as clay, and the sensors moving inside it would register the deformations. We built a prototype using this method, and unfortunately, learned that the flex sensors were not as robust as we would have hoped. They broke when twisted in any direction other than their natural bend.
 
 <div class="image_carousel">
-    <img src="../img/mem_silicone_1.jpeg">
-    <img src="../img/mem_silicone_2.jpeg">
-    <img src="../img/mem_silicone_3.jpeg">
+    <img src="img/mem_silicone_1.jpeg">
+    <img src="img/mem_silicone_2.jpeg">
+    <img src="img/mem_silicone_3.jpeg">
 </div>
 
 Before investing deeper into this concept of sensing clay, we wanted to prove that our basic premise had potential. Therefore, we simplified the proposed device to a chain of hinged sections, which would constrain the motion to what the sensors were able to withstand. This proved to be a much more feasible design, and although we lost some malleability, the fact that they could retain their position led us to the idea of combining multiple of them as building blocks to create a synesthetic audio-sculptural composition.
 
 <div class="image_carousel">
-    <img src="../img/mem_proc.jpeg">
-    <img src="../img/mem_proc_2.jpeg">
-    <img src="../img/mem_combo.jpeg">
+    <img src="img/mem_proc.jpeg">
+    <img src="img/mem_proc_2.jpeg">
+    <img src="img/mem_combo.jpeg">
 </div>
 
 ## Role
