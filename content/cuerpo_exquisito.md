@@ -1,4 +1,5 @@
 # Cuerpo Exquisito
+*Antigua, Guatemala, 2021*
 
 <div class="image_carousel">
     <img src="img/ce_1.jpeg">

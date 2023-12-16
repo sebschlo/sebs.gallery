@@ -1,4 +1,6 @@
 # MemorySculpt
+*Berkeley, CA, 2018*
+
 <div class="image_carousel">
     <img src="img/mem_side.jpeg">
     <img src="img/mem_house.jpeg">

@@ -1,4 +1,4 @@
-$.ajaxSetup({ cache: false });
+// $.ajaxSetup({ cache: false });
 
 // Show and hide scroll fold border
 function checkBorderForViewports() {
