@@ -114,31 +114,18 @@ Author's custom styles
   left: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .fullscreen-bg_img {
   position: absolute;
-  min-width: 100%;
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 .fullscreen-bg_img-mobile {
   left: -110%;
-}
-
-@media (min-aspect-ratio: 16/9) {
-  .fullscreen-bg_video {
-    height: 300%;
-    top: -100%;
-  }
-}
-
-@media (max-aspect-ratio: 16/9) {
-  .fullscreen-bg_video {
-    width: 300%;
-    left: -100%;
-  }
 }
 
 /* BUTTONS */

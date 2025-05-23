@@ -34,9 +34,55 @@ var div_walls = ['#div_wall1', '#div_wall2', '#div_wall3', '#div_wall4', '#div_w
 var hash_nav = ["#0", "#1", "#2", "#3", "#4"];
 var global_index = -1;
 var in_transition = false;
-var muted = false;
+var muted = true; // Start muted
 var mobile_site = false;
+var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 mixpanel.track('init');
+
+// Initialize audio state
+$(document).ready(function() {
+  // Set initial mute state
+  $('.audio').each(function() {
+    $(this).prop('muted', true);
+  });
+  // Hide mute button initially
+  $('#btn_mute').parent().addClass('hidden');
+});
+
+// Helper function to play videos on mobile
+function playVideo(videoElement) {
+  if (videoElement) {
+    const playPromise = videoElement.play();
+    
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        // Autoplay started successfully
+      }).catch(error => {
+        // Autoplay failed - likely due to mobile restrictions
+        // Add a user interaction event to play the video
+        if (!mobile_site) {
+          console.log('Autoplay prevented:', error);
+        }
+      });
+    }
+  }
+}
+
+// Helper function to handle audio state
+function setAudioState(shouldMute) {
+  muted = shouldMute;
+  $('.audio').each(function() {
+    $(this).prop('muted', muted);
+  });
+  if (muted) {
+    $('#mute_icon').addClass('hidden');
+    $('#unmute_icon').removeClass('hidden');
+  } else {
+    $('#mute_icon').removeClass('hidden');
+    $('#unmute_icon').addClass('hidden');
+  }
+}
+
 checkforVideo();
 hash_intercept();
 
@@ -84,7 +130,8 @@ function checkforVideo() {
     if(vidElement && vidElement.readyState >= 3){
       //Video is loaded
       $('.loader').disappear();
-      $('#btn_play').appear();
+      playVideo(vidElement);
+      show_enter_button();
       clearInterval(b);
     }
   },100);
@@ -93,8 +140,11 @@ function checkforVideo() {
 // Intro Stage Button Listeners
 $('#btn_play').on('click', function () {
   // Play Button -> Start Intro Video
-  $('#vid_intro').get(0).play();
-  $('#outside_audio').get(0).play();
+  var introVideo = $('#vid_intro').get(0);
+  playVideo(introVideo);
+  $('#outside_audio').get(0).play().catch(function(e) {
+    console.log('Audio play prevented:', e);
+  });
   $('#btn_play').disappear();
   window.setTimeout(show_enter_button, 1000);
   mixpanel.time_event('vid_intro_start');
@@ -120,14 +170,21 @@ function enter_site() {
     $('#intro_wall').remove();
     $(vid_walls[global_index]).appear();
     $(div_walls[global_index]).appear();
+    $('#btn_mute').parent().removeClass('hidden');
     update_nav_buttons();
   } else if (global_index < 0) {
+    // Unmute audio when entering site
+    setAudioState(false);
+    
     $('#outside_audio').get(0).pause();
-    $('#btn_play').remove();
-    $('#btn_enter').disappear();
+    $('.centered_wrapper').remove();
     $('.loader').remove();
     $('#vid_intro').remove();
-    $('#vid_enter').removeClass('hidden').get(0).play();
+    $('#btn_mute').parent().removeClass('hidden');
+    
+    var enterVideo = $('#vid_enter').removeClass('hidden').get(0);
+    enterVideo.muted = false; // Ensure enter video has sound
+    playVideo(enterVideo);
   }
   mixpanel.track('btn_enter_click');
 };
@@ -139,7 +196,11 @@ if (typeof enter_vid != "undefined") {
 
 function vid_enter_ended() {
   global_index = 0;
-  $('#inside_audio').get(0).play();
+  var insideAudio = $('#inside_audio').get(0);
+  insideAudio.muted = false;
+  insideAudio.play().catch(function(e) {
+    console.log('Audio play prevented:', e);
+  });
   $(vid_walls[global_index]).removeClass('hidden');
   $(this).remove();
   $(div_walls[global_index]).appear();
@@ -205,7 +266,8 @@ $('#btn_left').on('click', function () {
   if (global_index+1 < vid_walls.length && !in_transition) {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden');
-    $(vid_transN_f[global_index]).removeClass('hidden').get(0).play();
+    var transVideo = $(vid_transN_f[global_index]).removeClass('hidden').get(0);
+    playVideo(transVideo);
     $(div_walls[global_index]).disappear();
   }
 });
@@ -215,23 +277,18 @@ $('#btn_right').on('click', function () {
   if (global_index-1 >= 0 && !in_transition) {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden');
-    $(vid_transN_r[global_index-1]).removeClass('hidden').get(0).play();
+    var transVideo = $(vid_transN_r[global_index-1]).removeClass('hidden').get(0);
+    playVideo(transVideo);
     $(div_walls[global_index]).removeClass('appear').addClass('disappear');
   };
 });
 
+// Update mute button click handler
 $('#btn_mute').on('click', function() {
-  muted = !muted;
-  $('.audio').each(function(index) {
-    $(this).get(0).muted = muted;
-  })
+  setAudioState(!muted);
   if (muted) {
-    $('#mute_icon').addClass('hidden');
-    $('#unmute_icon').removeClass('hidden');
     mixpanel.track('btn_mute_on');
   } else {
-    $('#mute_icon').removeClass('hidden');
-    $('#unmute_icon').addClass('hidden');
     mixpanel.track('btn_mute_off');
   }
 });
@@ -270,27 +327,42 @@ window.mobileAndTabletcheck = function() {
   (function(a){if(/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino|android|ipad|playbook|silk/i.test(a)||/1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(a.substr(0,4))) check = true;})(navigator.userAgent||navigator.vendor||window.opera);
   return check;
 };
+
 if (window.mobileAndTabletcheck()) {
   mixpanel.track('mobile_redirect');
-  mobile_site = true;
+  mobile_site = false;
   in_transition = false;
   console.log('mobile site');
 
-  $('video').remove();
-  $('audio').remove();
+  // On mobile, still keep videos but make sure they can autoplay
+  $('.audio').each(function() {
+    $(this).prop('muted', true);
+  });
+  
+  $('video').each(function() {
+    $(this).prop('muted', true);
+    $(this).attr('playsinline', '');
+    $(this).attr('autoplay', '');
+  });
 
-  $('#btn_play').remove();
-  $('#btn_mute').parent().remove();
-  $('.loader').remove();
-  $('.btn_nav').remove();
+  // $('#btn_mute').parent().remove();
+  // $('.loader').remove();
+  // $('.btn_nav').remove();
   $('.corner-buttons').removeClass('corner-buttons').addClass('corner-buttons-mobile');
   $('.bottom-navigator').addClass('bottom-navigator-mobile');
 
-  $('#intro_wall').removeClass('hidden');
-  $('#btn_enter').appear();
+  // $('#intro_wall').removeClass('hidden');
+  // $('#btn_enter').appear();
   $('.centered_wrapper').css({'padding-right' : '40px'});
 
   $('.vid_wall').addClass('fullscreen-bg_img-mobile');
   $('.wall_instance').addClass('wall_instance_mobile');
+  
+  // Try to play the intro video if it's loaded
+  // var introVideo = $('#vid_intro').get(0);
+  // if (introVideo) {
+  //   playVideo(introVideo);
+  // }
+  
   hash_intercept();
 }
