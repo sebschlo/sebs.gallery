@@ -100,12 +100,10 @@ function switch_to_index(index) {
   if (in_transition) {
     return
   }
-
   mixpanel.track('switch_to_index', {
     'current_page': global_index,
     'target_page': index
   });
-
   $('#intro_wall').remove();
   $('#outside_audio').remove();
   $('#btn_play').remove();
@@ -113,7 +111,6 @@ function switch_to_index(index) {
   $('.loader').remove();
   $('#vid_intro').remove();
   $('#vid_enter').remove();
-
   $(vid_walls[global_index]).disappear();
   $(div_walls[global_index]).disappear();
   global_index = index;
@@ -121,7 +118,7 @@ function switch_to_index(index) {
   $(div_walls[global_index]).appear();
   update_nav_buttons();
   in_transition = false;
-}
+  }
 
 // Intro Video Load State Check
 function checkforVideo() {
@@ -330,7 +327,7 @@ window.mobileAndTabletcheck = function() {
 
 if (window.mobileAndTabletcheck()) {
   mixpanel.track('mobile_redirect');
-  mobile_site = false;
+  mobile_site = true;
   in_transition = false;
   console.log('mobile site');
 
@@ -345,24 +342,24 @@ if (window.mobileAndTabletcheck()) {
     $(this).attr('autoplay', '');
   });
 
-  // $('#btn_mute').parent().remove();
-  // $('.loader').remove();
-  // $('.btn_nav').remove();
-  $('.corner-buttons').removeClass('corner-buttons').addClass('corner-buttons-mobile');
+  // Move arrow buttons into the mobile corner-buttons row
+  var $corner = $('.corner-buttons');
+  $corner.removeClass('corner-buttons').addClass('corner-buttons-mobile');
+  // Insert arrows between email and mute
+  var $email = $corner.children().first();
+  var $mute = $corner.children().last();
+  $('#btn_left').removeClass('centered');
+  $('#btn_right').removeClass('centered');
+  $email.after($('#btn_left'));
+  $('#btn_left').after($('#btn_right'));
+  // Always hide arrows after moving (mobile only)
+  $('#btn_left').addClass('hidden');
+  $('#btn_right').addClass('hidden');
+
   $('.bottom-navigator').addClass('bottom-navigator-mobile');
-
-  // $('#intro_wall').removeClass('hidden');
-  // $('#btn_enter').appear();
   $('.centered_wrapper').css({'padding-right' : '40px'});
-
   $('.vid_wall').addClass('fullscreen-bg_img-mobile');
   $('.wall_instance').addClass('wall_instance_mobile');
-  
-  // Try to play the intro video if it's loaded
-  // var introVideo = $('#vid_intro').get(0);
-  // if (introVideo) {
-  //   playVideo(introVideo);
-  // }
   
   hash_intercept();
 }
