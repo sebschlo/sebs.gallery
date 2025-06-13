@@ -1,7 +1,7 @@
 # Subjetivo Furtivo
 *Guatemala City, Guatemala, 2021*
 
-<video autoplay loop muted preload="auto">
+<video autoplay loop muted playsinline preload="auto">
     <source src="img/subjetivo_furtivo.mp4" type="video/mp4">
 </video>
 

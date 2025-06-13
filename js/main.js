@@ -159,31 +159,19 @@ function show_enter_button() {
 };
 
 function enter_site() {
-  if (mobile_site) {
-    // Unmute audio when entering site
-    setAudioState(false);
+  if (global_index < 0) {
+    // Preserve mute state when entering site
+    setAudioState(muted);
     
     $('#outside_audio').get(0).pause();
     $('.centered_wrapper').remove();
     $('.loader').remove();
     $('#vid_intro').remove();
     $('#btn_mute').parent().removeClass('hidden');
+    $('#btn_mute').removeClass('disabled'); // Enable mute button
     
     var enterVideo = $('#vid_enter').removeClass('hidden').get(0);
-    enterVideo.muted = false; // Ensure enter video has sound
-    playVideo(enterVideo);
-  } else if (global_index < 0) {
-    // Unmute audio when entering site
-    setAudioState(false);
-    
-    $('#outside_audio').get(0).pause();
-    $('.centered_wrapper').remove();
-    $('.loader').remove();
-    $('#vid_intro').remove();
-    $('#btn_mute').parent().removeClass('hidden');
-    
-    var enterVideo = $('#vid_enter').removeClass('hidden').get(0);
-    enterVideo.muted = false; // Ensure enter video has sound
+    enterVideo.muted = muted; // Use current mute state
     playVideo(enterVideo);
   }
   mixpanel.track('btn_enter_click');
