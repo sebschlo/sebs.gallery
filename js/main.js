@@ -45,8 +45,6 @@ $(document).ready(function() {
   $('.audio').each(function() {
     $(this).prop('muted', true);
   });
-  // Hide mute button initially
-  $('#btn_mute').parent().addClass('hidden');
 });
 
 // Helper function to play videos on mobile
@@ -118,7 +116,7 @@ function switch_to_index(index) {
   $(div_walls[global_index]).appear();
   update_nav_buttons();
   in_transition = false;
-  }
+}
 
 // Intro Video Load State Check
 function checkforVideo() {
@@ -214,10 +212,6 @@ function update_nav_buttons() {
   $('.bottom-navigator').find('span').eq(global_index).css({'opacity':'1.0'});
 
   // Arrow buttons
-  if (mobile_site) {
-    $('.btn_nav').disappear();
-    return
-  }
   if (global_index == vid_walls.length - 1) {
     $('#btn_left').disappear();
     $('#btn_right').appear();
@@ -345,16 +339,27 @@ if (window.mobileAndTabletcheck()) {
   // Move arrow buttons into the mobile corner-buttons row
   var $corner = $('.corner-buttons');
   $corner.removeClass('corner-buttons').addClass('corner-buttons-mobile');
-  // Insert arrows between email and mute
-  var $email = $corner.children().first();
-  var $mute = $corner.children().last();
-  $('#btn_left').removeClass('centered');
-  $('#btn_right').removeClass('centered');
-  $email.after($('#btn_left'));
-  $('#btn_left').after($('#btn_right'));
-  // Always hide arrows after moving (mobile only)
-  $('#btn_left').addClass('hidden');
-  $('#btn_right').addClass('hidden');
+
+  // Adjust navigation arrows for mobile: place them on either side of the centered buttons
+  $('#btn_left')
+    .appendTo($corner)
+    .removeClass('centered')
+    .css({
+      'position': 'absolute',
+      'top': '50%',
+      'left': '20px',
+      'transform': 'translateY(-50%)'
+    });
+
+  $('#btn_right')
+    .appendTo($corner)
+    .removeClass('centered')
+    .css({
+      'position': 'absolute',
+      'top': '50%',
+      'right': '20px',
+      'transform': 'translateY(-50%)'
+    });
 
   $('.bottom-navigator').addClass('bottom-navigator-mobile');
   $('.centered_wrapper').css({'padding-right' : '40px'});
