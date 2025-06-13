@@ -160,13 +160,18 @@ function show_enter_button() {
 
 function enter_site() {
   if (mobile_site) {
-    global_index = 0;
+    // Unmute audio when entering site
+    setAudioState(false);
+    
+    $('#outside_audio').get(0).pause();
     $('.centered_wrapper').remove();
-    $('#intro_wall').remove();
-    $(vid_walls[global_index]).appear();
-    $(div_walls[global_index]).appear();
+    $('.loader').remove();
+    $('#vid_intro').remove();
     $('#btn_mute').parent().removeClass('hidden');
-    update_nav_buttons();
+    
+    var enterVideo = $('#vid_enter').removeClass('hidden').get(0);
+    enterVideo.muted = false; // Ensure enter video has sound
+    playVideo(enterVideo);
   } else if (global_index < 0) {
     // Unmute audio when entering site
     setAudioState(false);
