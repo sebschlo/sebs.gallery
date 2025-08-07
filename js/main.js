@@ -160,15 +160,22 @@ function show_enter_button() {
 
 function enter_site() {
   if (global_index < 0) {
-    // Preserve mute state when entering site
-    setAudioState(muted);
-    
     $('#outside_audio').get(0).pause();
     $('.centered_wrapper').remove();
     $('.loader').remove();
     $('#vid_intro').remove();
     $('#btn_mute').parent().removeClass('hidden');
     $('#btn_mute').removeClass('disabled'); // Enable mute button
+    
+    // Start inside audio immediately and update mute state
+    var insideAudio = $('#inside_audio').get(0);
+    insideAudio.muted = false;
+    insideAudio.play().catch(function(e) {
+      console.log('Audio play prevented:', e);
+    });
+    
+    // Update the mute button state to reflect audio is now playing
+    setAudioState(false);
     
     var enterVideo = $('#vid_enter').removeClass('hidden').get(0);
     enterVideo.muted = muted; // Use current mute state
@@ -184,11 +191,6 @@ if (typeof enter_vid != "undefined") {
 
 function vid_enter_ended() {
   global_index = 0;
-  var insideAudio = $('#inside_audio').get(0);
-  insideAudio.muted = false;
-  insideAudio.play().catch(function(e) {
-    console.log('Audio play prevented:', e);
-  });
   $(vid_walls[global_index]).removeClass('hidden');
   $(this).remove();
   $(div_walls[global_index]).appear();
