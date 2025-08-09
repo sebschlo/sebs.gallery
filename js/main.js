@@ -283,6 +283,7 @@ function enter_project_page(src, updateHash) {
     var html = marked.parse(markdown);
     $(div_walls[global_index]).children('.wall_content').html(html).appear();
     checkBorderForViewports();
+    addImageModalHandlers();
   }).fail(function(error) {
     console.error('Error fetching markdown:', error);
   })
@@ -436,4 +437,54 @@ if (window.mobileAndTabletcheck()) {
   $('.wall_instance').addClass('wall_instance_mobile');
   
   hash_intercept();
+}
+
+// Image Modal Functions
+function openImageModal(imageSrc) {
+  var modal = $('#imageModal');
+  var modalImg = $('#modalImage');
+  
+  modalImg.attr('src', imageSrc);
+  modal.removeClass('hidden').addClass('show');
+  
+  // Track modal opening
+  mixpanel.track('image_modal_opened', {'image_src': imageSrc});
+}
+
+function closeImageModal() {
+  var modal = $('#imageModal');
+  modal.removeClass('show');
+  
+  // Use setTimeout to match CSS transition duration
+  setTimeout(function() {
+    modal.addClass('hidden');
+  }, 300);
+  
+  mixpanel.track('image_modal_closed');
+}
+
+// Modal event listeners
+$('.image-modal-close').on('click', closeImageModal);
+
+// Close modal when clicking outside the image
+$('#imageModal').on('click', function(e) {
+  if (e.target === this) {
+    closeImageModal();
+  }
+});
+
+// Close modal with ESC key
+$(document).on('keydown', function(e) {
+  if (e.keyCode === 27 && $('#imageModal').hasClass('show')) {
+    closeImageModal();
+  }
+});
+
+// Add click handlers to wall_content images
+function addImageModalHandlers() {
+  $('.wall_content img').off('click.imageModal').on('click.imageModal', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    openImageModal($(this).attr('src'));
+  });
 }
