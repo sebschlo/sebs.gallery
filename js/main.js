@@ -6,7 +6,7 @@ function checkBorderForViewports() {
     if ($(this).scrollTop() + $(this).innerHeight() >= ($(this)[0].scrollHeight - 10)) {
       $(this).css('border-bottom', 'none'); // Remove the border when scrolled to the bottom
     } else {
-      $(this).css('border-bottom', '1px solid rgb(0, 0, 0, 0.3)'); // Add the border back when not at the bottom
+      $(this).css('border-bottom', '1px solid rgb(0, 0, 0, 0.5)'); // Add the border back when not at the bottom
     }
   });
 } 
