@@ -154,6 +154,7 @@ Author's custom styles
   font-weight:bold;
   transition: all 0.3s ease;
   text-rendering: optimizeLegibility;
+  cursor: pointer;
 }
 .round-button:hover {
   background-color: rgba(0,0,0,0.8);

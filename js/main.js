@@ -38,6 +38,7 @@ var muted = true; // Start muted
 var mobile_site = false;
 var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 var saved_scroll_position = 0;
+var updating_hash_programmatically = false; // Flag to prevent circular hash events
 mixpanel.track('init');
 
 // Initialize audio state
@@ -87,8 +88,11 @@ hash_intercept();
 
 // Handle browser back/forward button navigation
 window.addEventListener('hashchange', function() {
-  console.log('Hash changed to:', window.location.hash, 'Current global_index:', global_index);
-  hash_intercept();
+  console.log('Hash changed to:', window.location.hash, 'Current global_index:', global_index, 'Programmatic:', updating_hash_programmatically);
+  if (!updating_hash_programmatically) {
+    hash_intercept();
+  }
+  updating_hash_programmatically = false;
 });
 
 // URL hash navigation intercept
@@ -107,10 +111,14 @@ function hash_intercept() {
     
     // If there's a project specified, open it after a short delay
     if (project) {
-      setTimeout(function() {
-        var projectSrc = 'content/' + project + '.md';
-        enter_project_page(projectSrc, false);
-      }, 100);
+      // Check if we're already showing this project to avoid double loading
+      var isProjectVisible = $(div_walls[global_index]).children('.wall_content').is(':visible');
+      if (!isProjectVisible) {
+        setTimeout(function() {
+          var projectSrc = 'content/' + project + '.md';
+          enter_project_page(projectSrc, false);
+        }, 100);
+      }
     } else {
       // If no project specified, make sure we're showing the wall (not a project)
       if ($(div_walls[global_index]).children('.wall_content').is(':visible')) {
@@ -143,6 +151,7 @@ function switch_to_index(index) {
   $(div_walls[global_index]).appear();
   
   // Update URL hash to reflect current wall
+  updating_hash_programmatically = true;
   window.location.hash = hash_nav[global_index];
   
   update_nav_buttons();
@@ -227,6 +236,7 @@ function vid_enter_ended() {
   $(div_walls[global_index]).appear();
   
   // Update URL hash when entering gallery for the first time
+  updating_hash_programmatically = true;
   window.location.hash = hash_nav[global_index];
   
   update_nav_buttons();
@@ -254,7 +264,6 @@ function update_nav_buttons() {
   }
 }
 
-// Function to enter a project page
 function enter_project_page(src, updateHash) {
   // Store current scroll position before entering painting
   saved_scroll_position = $(div_walls[global_index]).scrollTop();
@@ -264,6 +273,7 @@ function enter_project_page(src, updateHash) {
     var projectName = src.replace('content/', '').replace('.md', '');
     
     // Update URL hash to include project: #2/project_name
+    updating_hash_programmatically = true;
     window.location.hash = hash_nav[global_index] + '/' + projectName;
   }
   
@@ -282,13 +292,11 @@ function enter_project_page(src, updateHash) {
   $('#btn_close').appear();
 }
 
-// Enter project page - click handler
 $('.btn_painting').on('click', function() {
   var src = $(this).attr('src');
   enter_project_page(src);
 });
 
-// Function to leave/close project page
 function leave_project_page(updateHash) {
   $(div_walls[global_index]).children('.wall_content').disappear();
   $(div_walls[global_index]).children('.wall_paintings').appear();
@@ -298,6 +306,7 @@ function leave_project_page(updateHash) {
   
   // Update URL hash to just the wall (remove project) if requested
   if (updateHash !== false) {
+    updating_hash_programmatically = true;
     window.location.hash = hash_nav[global_index];
   }
   
@@ -305,7 +314,6 @@ function leave_project_page(updateHash) {
   update_nav_buttons();
 }
 
-// Leave project page - click handler
 $('#btn_close').on('click', function() {
   leave_project_page();
 });
@@ -353,6 +361,7 @@ $('.vid_trans_f').each(function(index) {
     $(div_walls[global_index]).appear();
     in_transition = false;
     update_nav_buttons();
+    updating_hash_programmatically = true;
     window.location.hash = hash_nav[global_index];
     mixpanel.track('vid_trans_f_end');
   };
@@ -366,6 +375,7 @@ $('.vid_trans_r').each(function(index) {
     $(div_walls[global_index]).appear();
     in_transition = false;
     update_nav_buttons();
+    updating_hash_programmatically = true;
     window.location.hash = hash_nav[global_index];
     mixpanel.track('vid_trans_r_end');
   };
