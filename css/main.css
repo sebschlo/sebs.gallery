@@ -272,6 +272,17 @@ Author's custom styles
   position: absolute;
   opacity: 0;
 }
+/* Text navigation button styling */
+#btn_left .round-button,
+#btn_right .round-button {
+  line-height: 30px;
+  font-size: 11px;
+  font-weight: 300;
+  font-family: 'Nunito', sans-serif;
+  text-transform: lowercase;
+  letter-spacing: 0.5px;
+}
+
 #btn_left {
   padding-left: 20px;
 }
