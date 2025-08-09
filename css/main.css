@@ -893,3 +893,10 @@ http://www.phpied.com/delay-loading-your-print-css/
 .wall_content img:hover {
   filter: drop-shadow(0px 1px 1px rgba(0, 0, 0, 0.1));
 }
+
+/* Lucide Icons Styling */
+.lucide-icon {
+  width: 24px;
+  height: 30px;
+  stroke-width: 1.5;
+}
