@@ -88,10 +88,24 @@ hash_intercept();
 // URL hash navigation intercept
 function hash_intercept() {
   mixpanel.track('hash_intercepted');
-  var page = window.location.hash.split('/')[0]
+  var hashParts = window.location.hash.split('/');
+  var page = hashParts[0];
+  var project = hashParts[1]; // project name if exists
+  
   var idx = hash_nav.findIndex(x => x == page);
   if (idx >= 0) {
-    switch_to_index(idx);
+    // Only switch walls if we're not already on the target wall
+    if (idx !== global_index) {
+      switch_to_index(idx);
+    }
+    
+    // If there's a project specified, open it after a short delay
+    if (project) {
+      setTimeout(function() {
+        var projectSrc = 'content/' + project + '.md';
+        enter_project_page(projectSrc, false);
+      }, 100);
+    }
   }
 }
 
@@ -115,6 +129,10 @@ function switch_to_index(index) {
   global_index = index;
   $(vid_walls[global_index]).appear();
   $(div_walls[global_index]).appear();
+  
+  // Update URL hash to reflect current wall
+  window.location.hash = hash_nav[global_index];
+  
   update_nav_buttons();
   in_transition = false;
 }
@@ -195,6 +213,10 @@ function vid_enter_ended() {
   $(vid_walls[global_index]).removeClass('hidden');
   $(this).remove();
   $(div_walls[global_index]).appear();
+  
+  // Update URL hash when entering gallery for the first time
+  window.location.hash = hash_nav[global_index];
+  
   update_nav_buttons();
   in_transition = false;
   mixpanel.track('vid_enter_end');
@@ -220,12 +242,18 @@ function update_nav_buttons() {
   }
 }
 
-// Enter project page
-$('.btn_painting').on('click', function() {
-  var src = $(this).attr('src');
-  
+// Function to enter a project page
+function enter_project_page(src, updateHash) {
   // Store current scroll position before entering painting
   saved_scroll_position = $(div_walls[global_index]).scrollTop();
+  
+  if (updateHash !== false) {
+    // Extract project name from src path for URL hash
+    var projectName = src.replace('content/', '').replace('.md', '');
+    
+    // Update URL hash to include project: #2/project_name
+    window.location.hash = hash_nav[global_index] + '/' + projectName;
+  }
   
   mixpanel.track('painting_entered', {'page': src});
   $(div_walls[global_index]).children('.wall_paintings').disappear();
@@ -240,6 +268,12 @@ $('.btn_painting').on('click', function() {
   $('.btn_nav').disappear();
   $('.bottom-navigator').disappear();
   $('#btn_close').appear();
+}
+
+// Enter project page - click handler
+$('.btn_painting').on('click', function() {
+  var src = $(this).attr('src');
+  enter_project_page(src);
 });
 
 // Leave project page
@@ -249,6 +283,9 @@ $('#btn_close').on('click', function() {
   
   // Restore saved scroll position instead of resetting to 0
   $(div_walls[global_index]).scrollTop(saved_scroll_position);
+  
+  // Reset URL hash to just the wall (remove project)
+  window.location.hash = hash_nav[global_index];
   
   $('#btn_close').disappear();
   update_nav_buttons();
