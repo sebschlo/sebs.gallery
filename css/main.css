@@ -1,5 +1,13 @@
 /*! HTML5 Boilerplate v6.0.1 | MIT License | https://html5boilerplate.com/ */
 
+/* Fonts */
+@font-face {
+  font-family: 'Funnel Display';
+  src: url('../fonts/FunnelDisplay-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /*
 * What follows is the result of much research on cross-browser styling.
 * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
@@ -278,7 +286,7 @@ Author's custom styles
   line-height: 30px;
   font-size: 11px;
   font-weight: 300;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Funnel Display', sans-serif;
   text-transform: lowercase;
   letter-spacing: 0.5px;
 }
@@ -326,7 +334,7 @@ button {
   padding: 8px 8px;
   text-align: center;
   display: inline-block;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Funnel Display', sans-serif;
   font-weight: lighter;
 }
 
@@ -346,7 +354,7 @@ a {
   height: 90%;
   width: 100%;
   margin-top: 0.5%;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Funnel Display', sans-serif;
   font-weight: lighter;
   font-size: 16px;
 }
