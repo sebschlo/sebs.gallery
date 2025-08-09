@@ -37,6 +37,7 @@ var in_transition = false;
 var muted = true; // Start muted
 var mobile_site = false;
 var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+var saved_scroll_position = 0;
 mixpanel.track('init');
 
 // Initialize audio state
@@ -222,6 +223,10 @@ function update_nav_buttons() {
 // Enter project page
 $('.btn_painting').on('click', function() {
   var src = $(this).attr('src');
+  
+  // Store current scroll position before entering painting
+  saved_scroll_position = $(div_walls[global_index]).scrollTop();
+  
   mixpanel.track('painting_entered', {'page': src});
   $(div_walls[global_index]).children('.wall_paintings').disappear();
   $.get(src, function(markdown) {
@@ -241,7 +246,10 @@ $('.btn_painting').on('click', function() {
 $('#btn_close').on('click', function() {
   $(div_walls[global_index]).children('.wall_content').disappear();
   $(div_walls[global_index]).children('.wall_paintings').appear();
-  $(div_walls[global_index]).scrollTop(0);
+  
+  // Restore saved scroll position instead of resetting to 0
+  $(div_walls[global_index]).scrollTop(saved_scroll_position);
+  
   $('#btn_close').disappear();
   update_nav_buttons();
 });
