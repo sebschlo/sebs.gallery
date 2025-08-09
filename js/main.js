@@ -85,6 +85,12 @@ function setAudioState(shouldMute) {
 checkforVideo();
 hash_intercept();
 
+// Handle browser back/forward button navigation
+window.addEventListener('hashchange', function() {
+  console.log('Hash changed to:', window.location.hash, 'Current global_index:', global_index);
+  hash_intercept();
+});
+
 // URL hash navigation intercept
 function hash_intercept() {
   mixpanel.track('hash_intercepted');
@@ -105,6 +111,12 @@ function hash_intercept() {
         var projectSrc = 'content/' + project + '.md';
         enter_project_page(projectSrc, false);
       }, 100);
+    } else {
+      // If no project specified, make sure we're showing the wall (not a project)
+      if ($(div_walls[global_index]).children('.wall_content').is(':visible')) {
+        // We're currently in a project but URL shows no project, so close it
+        leave_project_page(false); // false = don't update hash again
+      }
     }
   }
 }
@@ -276,19 +288,26 @@ $('.btn_painting').on('click', function() {
   enter_project_page(src);
 });
 
-// Leave project page
-$('#btn_close').on('click', function() {
+// Function to leave/close project page
+function leave_project_page(updateHash) {
   $(div_walls[global_index]).children('.wall_content').disappear();
   $(div_walls[global_index]).children('.wall_paintings').appear();
   
   // Restore saved scroll position instead of resetting to 0
   $(div_walls[global_index]).scrollTop(saved_scroll_position);
   
-  // Reset URL hash to just the wall (remove project)
-  window.location.hash = hash_nav[global_index];
+  // Update URL hash to just the wall (remove project) if requested
+  if (updateHash !== false) {
+    window.location.hash = hash_nav[global_index];
+  }
   
   $('#btn_close').disappear();
   update_nav_buttons();
+}
+
+// Leave project page - click handler
+$('#btn_close').on('click', function() {
+  leave_project_page();
 });
 
 // Navigation and utility buttons
