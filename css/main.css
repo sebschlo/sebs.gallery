@@ -408,6 +408,10 @@ a {
   padding-top: 15px;
 }
 
+.wall_paintings {
+  padding: 0px 8px;
+}
+
 .wall_paintings img {
   max-width: 60%;
   width: 60%;
