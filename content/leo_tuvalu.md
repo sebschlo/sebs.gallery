@@ -5,13 +5,13 @@
 
 [Download App Beta](https://testflight.apple.com/join/byDXFgeY)
 
-![Banner](img/leo-tuvalu/banner.jpeg)
+![Banner|banner](img/leo-tuvalu/banner.jpeg)
 
 ## Provocation 
 
 #### “the electronic archive, by allowing the formation of new prosthetic socialities, denaturalizes the relationship of memory and the archive, making the (interactive) archive the basis of collective memory, rather than leaving memory as the substrate which guarantees the ethical value of the archive. We are thus entering an era in which collective memory and the archive have mutually formative possibilities”
 
-##### -Archive and Aspiration by Arjun Appadurai
+##### - Archive and Aspiration by Arjun Appadurai
 
 
 ## Overview
@@ -65,15 +65,13 @@ Audio management was a key challenge, requiring intuitive controls for selecting
 
 The finished app features a comprehensive audio selection system with location‑based environmental recordings. Users can choose from various soundscapes including coconut farm ambiences, crab populations, and coastal environments, each tied to specific geographic coordinates.
 
-![Audio Selection List](img/leo-tuvalu/final_list.PNG)
+<div class="img-group-container">
+<img src="img/leo-tuvalu/final_list.PNG" alt="Audio Selection List" class="img-group">
+<img src="img/leo-tuvalu/final_menu.PNG" alt="Menu Options" class="img-group">
+<img src="img/leo-tuvalu/final_menu2.PNG" alt="Settings & Configuration" class="img-group">
+</div>
 
-The menu system provides access to presentation mode and configuration options, designed for both individual exploration and guided community discussions about climate adaptation strategies.
-
-![Menu Options](img/leo-tuvalu/final_menu.PNG)
-
-Advanced settings allow users to manage multiple audio sources simultaneously, supporting complex soundscape compositions that reflect the layered environmental realities of different island locations.
-
-![Settings & Configuration](img/leo-tuvalu/final_menu2.PNG)
+The interface provides access to presentation mode and configuration options, designed for both individual exploration and guided community discussions about climate adaptation strategies. Advanced settings allow users to manage multiple audio sources simultaneously, supporting complex soundscape compositions that reflect the layered environmental realities of different island locations.
 
 ## Status
 

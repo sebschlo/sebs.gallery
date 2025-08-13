@@ -283,6 +283,10 @@ function enter_project_page(src, updateHash) {
     var html = marked.parse(markdown);
     // Make all links open in new tabs
     html = html.replace(/<a /g, '<a target="_blank" ');
+    
+    // Process image modifiers
+    html = processImageModifiers(html);
+    
     $(div_walls[global_index]).children('.wall_content').html(html).appear();
     checkBorderForViewports();
     addImageModalHandlers();
@@ -481,6 +485,32 @@ $(document).on('keydown', function(e) {
     closeImageModal();
   }
 });
+
+// Process image modifiers using jQuery DOM manipulation - much more reliable!
+function processImageModifiers(html) {
+  var $content = $('<div>').html(html);
+  
+  // Process banner images
+  $content.find('img').each(function() {
+    var $img = $(this);
+    var alt = $img.attr('alt');
+    
+    if (alt && alt.indexOf('|') !== -1) {
+      var parts = alt.split('|');
+      var cleanAlt = parts[0].trim();
+      var modifier = parts[1].trim();
+
+      $img.attr('alt', cleanAlt);
+
+      if (modifier === 'banner') {
+        $img.addClass('img-banner');
+      }
+    }
+  });
+  
+  console.log('Image processing complete');
+  return $content.html();
+}
 
 // Add click handlers to wall_content images
 function addImageModalHandlers() {
