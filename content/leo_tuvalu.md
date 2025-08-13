@@ -9,75 +9,67 @@
 
 ## Provocation 
 
-#### “the electronic archive, by allowing the formation of new prosthetic socialities, denaturalizes the relationship of memory and the archive, making the (interactive) archive the basis of collective memory, rather than leaving memory as the substrate which guarantees the ethical value of the archive. We are thus entering an era in which collective memory and the archive have mutually formative possibilities”
+#### “The electronic archive, by allowing the formation of new prosthetic socialities, denaturalizes the relationship of memory and the archive, making the (interactive) archive the basis of collective memory, rather than leaving memory as the substrate which guarantees the ethical value of the archive. We are thus entering an era in which collective memory and the archive have mutually formative possibilities.”
 
 ##### - Archive and Aspiration by Arjun Appadurai
 
+![recording|banner](img/leo-tuvalu/tuv2.JPG)
 
 ## Overview
 
-LeoTuvalu is an environmental data visualization project that turns complex climate and sea‑level information for Tuvalu into an intuitive, mobile experience. It helps residents, planners, and advocates explore risk, adaptation, and timelines through clear, place‑based visuals.
+LeoTuvalu is an iOS app that engages situated experience via ambisonic field recording and binaural spatial audio reproduction. It offers novel sensory interfaces to recall and re-imagine the rhythms of Tuvalu’s tides, winds, and human activities as a form of living archive. These sonic traces preserve not merely environmental moments, but serve as speculative instrument, mapping memory to space and envisioning modes of connection across physical and digital realms.
 
-The home screen features a minimalist design with a central map view and intuitive virtual position controls, making environmental data exploration accessible to users of all technical backgrounds.
+An ambisonic microphone was used to capture soundscapes spanning Tuvalu’s natural and social environments, from waves crashing on coral beaches to a cook scraping a coconut. The arbitrary, serendipitous nature of what was recorded illustrates the impossibility of creating any kind of authoritative, universal record of a place. Memories, by contrast, are a living process in a collective mind. Memories are subtly reshaped on each remembrance, eventually becoming myth. Precision is not the point. This project explores how spatial audio can act as an index into our own memories, countering the trend Arjun Appadurai describes of archives attempting to represent ground truth, or wholly capture the essence of their subject.
 
-![Final Home Screen](img/leo-tuvalu/final_home.PNG)
+Ambisonic field recording consists of using four microphones pointed outward to capture the differences in sound emanating from different directions surrounding the receiver. Sophisticated audio rendering algorithms allow the recreation of the experience with headphones capable of tracking the listener’s head orientation and updating how sound plays from a particular location as the listener moves. The recordings from the island were carefully arranged on a virtual plane that can be navigated through the app, continuously updating the spatial relationships between source and listener. With no visual aid, the experience elicits an immersive sound-based exploration, where physical, virtual, and mnemonic space are overlaid, allowing the recreation or re-imagination of the landscape through soundscape. 
 
-## Highlights
-
-- Interactive map and timeline to explore sea‑level and inundation scenarios
-- Layered context: elevation, population centers, infrastructure, and cultural sites
-- Narrative walkthroughs to support policy and community conversations
-- Lightweight, offline‑friendly design for low‑connectivity environments
-
-Users can explore different locations across Tuvalu by moving through virtual field recordings. The map interface provides spatial context while maintaining clean visual hierarchy.
-
-![Interactive Map View](img/leo-tuvalu/final_field.PNG)
-
-Each location offers detailed environmental information with place‑based audio experiences. The "Boat bonk" location at Coconut Farm demonstrates how the app contextualizes climate data within familiar local landmarks.
-
-![Location Details Screen](img/leo-tuvalu/final_bonk.PNG)
+![recording|banner](img/leo-tuvalu/tuv1.JPG)
 
 ## Process
 
-- Researched stakeholder needs and distilled adaptation questions into navigable views
-- Prototyped flows and visual encodings in Figma; iterated through quick user testing
-- Built a native iOS beta focused on performance, clarity, and approachable framing
+This project took place in the GSAPP experimental clinic **Data Mourning**, led by Marina Otero Verzier and Daniel Miller. Quoting the syllabus, the clinic:
 
-### Early Prototypes
+> analyzes the case of Tuvalu and its plans to become a fully virtual and digitized nation by transferring itself to the metaverse. As we witness the unraveling of worlds, the possibility of Tuvalu's digital twin opens questions on how to address the fragility of environments and communities, their care, custodianship, preservation and eventual loss in the face of the climate catastrophe.
 
-![LeoTuvalu Demo](img/leo-tuvalu/output.gif)
+The clinic also served as an experimental venue for all the disciplines at GSAPP (Architecture, Planning, Preservation, Computational Design, Real Estate Development) to engage a theme collaboratively. After conducting deep research and exploring the topic, we traveled as a class to Tuvalu in order to directly connect with the community and understand the situation. During the trip, I conducted extensive ambient recording and exploration. Throughout the semester, I developed the technology to make the experience work.
 
-The design evolved from initial wireframe concepts to a polished interface. Early prototypes explored different approaches to spatial navigation and data visualization before settling on the current clean, map‑centered design.
+## App UI Highlights
 
-![Early Home Prototype](img/leo-tuvalu/early_proto_home.jpeg)
+- 3D scene view for placing and monitoring sound sources
+- Plan view of sound sources and listener position
+- Virtual joystick for navigation in the virtual plane
+- Menu for selecting and moving sound sources
+- Import/Export sound source layout for easy switching of experiences
+- Presentation mode for the interactive experience, showing only the joystick
 
-Audio management was a key challenge, requiring intuitive controls for selecting and managing multiple environmental soundscapes. The prototype shows the evolution from simple list‑based selection to the more sophisticated audio source management in the final version.
-
-![Early Audio List Prototype](img/leo-tuvalu/early_proto_list.jpeg)
-
-## Technology
-
-- iOS (Swift) with native rendering for smooth interaction
-- Aggregation and preprocessing of open climate and geospatial datasets
-- Local caching for reliable field use
-
-### Final Application Screenshots
-
-The finished app features a comprehensive audio selection system with location‑based environmental recordings. Users can choose from various soundscapes including coconut farm ambiences, crab populations, and coastal environments, each tied to specific geographic coordinates.
 
 <div class="img-group-container">
 <img src="img/leo-tuvalu/final_list.PNG" alt="Audio Selection List" class="img-group">
 <img src="img/leo-tuvalu/final_menu.PNG" alt="Menu Options" class="img-group">
-<img src="img/leo-tuvalu/final_menu2.PNG" alt="Settings & Configuration" class="img-group">
+<img src="img/leo-tuvalu/final_bonk.PNG" alt="Location Details Screen" class="img-group">
 </div>
 
-The interface provides access to presentation mode and configuration options, designed for both individual exploration and guided community discussions about climate adaptation strategies. Advanced settings allow users to manage multiple audio sources simultaneously, supporting complex soundscape compositions that reflect the layered environmental realities of different island locations.
+## Technology Highlights
 
-## Status
+- The app plays the spatial audio I recorded through AirPods, simulating the relationship between source and listener
+- When the virtual listener approaches a sound source, the audio renderer transitions from a point source located relative to the listener to immersive ambisonic reproduction, meaning the user experiences what they would have had they been moving their head in various directions, positioned where the microphone was
+- Bluetooth Low Energy beacons can be placed in the room of the experience, and the distance between the listener and the beacon can be mapped to the intensity of sound effects, such as distortion and delay
 
-- Public beta available via TestFlight
-- Ongoing data and UX refinements; preparing content updates aligned with current adaptation work
+### Early Prototypes
 
-The presentation mode transforms the app into a tool for community engagement and policy discussions, featuring head tracking and spatial audio calibration for immersive group experiences that help stakeholders viscerally understand climate projections.
+![LeoTuvalu Demo|banner](img/leo-tuvalu/output.gif)
 
-![Presentation Mode](img/leo-tuvalu/final_pres.PNG)
+The most important thing was to verify I was able to reproduce spatial audio using Apple's APIs. With relatively little documentation or examples available online, it was a challenge getting everything working properly.
+
+
+### Final Results
+
+<img src="img/leo-tuvalu/final_pres.PNG" alt="Presentation Mode" class="img-group">
+
+For the interactive experience, presentation mode hides all the configuration options, allowing focused individual exploration of the complex soundscape compositions that result from the spatial arrangement of the recordings and navigation of the virtual space.
+
+![final|banner](img/leo-tuvalu/final.JPEG)
+*Final review*
+
+![recording|banner](img/leo-tuvalu/eflux.jpeg)
+*Presentation at **e-flux** in New York*
