@@ -56,7 +56,7 @@ Then I transported the couch to my home and lived with it for about 6 months. Th
 - The table attachment was essential, for either a laptop or placing drinks
 
 
-![2](img/modulith_2.jpeg)
-![3](img/modulith_3.jpeg)
-![4](img/modulith_4.jpeg)
-![4](img/modulith_me.jpeg)
+![2|banner](img/modulith_2.jpeg)
+![3|banner](img/modulith_3.jpeg)
+![4|banner](img/modulith_4.jpeg)
+![4|banner](img/modulith_me.jpeg)

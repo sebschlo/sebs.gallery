@@ -9,7 +9,7 @@ I always carry a fanny-pack with my essentials in it. The crossbody form stays c
 
 I started out sketching all kinds of ideas, and I arrived at the following concept: a mothership bag that smaller bags can attach to. You can decide to leave the bigger one at home and the small one has a strap of its own. When you take them together, the smaller bag can swing over the shoulder strap to hang on your front side for easy access. I didn’t think CAD would be of much help in designing a flexible fabric-made object, so I relied heavily on sketching and visualization to figure out the swing-around mechanism.
 
-<img src='img/satellite_concept.png' alt="">
+![concept|banner](img/satellite_concept.png)
 <div class="image_carousel">
     <img src='img/satellite_sketch.png' alt="">
     <img src='img/satellite_sketch_2.png' alt="">

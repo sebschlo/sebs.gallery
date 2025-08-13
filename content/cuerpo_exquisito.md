@@ -1,9 +1,7 @@
 # Cuerpo Exquisito
 *Antigua, Guatemala, 2021*
 
-<div class="image_carousel">
-    <img src="img/ce_1.jpeg">
-</div>
+![1|banner](img/ce_1.jpeg)
 
 ## Vision
 
@@ -41,12 +39,12 @@ As fabrication was happening, we focused on the photo aspect of the work. We con
 ## Learning
 Opening night was a success and about half of the pieces sold throughout the show. What I took away from this experience was the power of a good collaboration. Jamie and I were on the same page throughout the process and experienced a synergistic flow working together. It was truly rewarding to later discuss the work with her critique group from her UCLA MFA and learn what they got out of the work. This project left me wanting to delve deeper into conceptual work.
 
-![2](img/ce_2.jpeg)
-![3](img/ce_3.jpeg)
-![4](img/ce_4.jpeg)
-![5](img/ce_5.jpeg)
-![6](img/ce_6.jpeg)
-![7](img/ce_7.jpeg)
-![8](img/ce_8.jpeg)
-![9](img/ce_9.jpeg)
-![10](img/ce_10.jpeg)
+![2|banner](img/ce_2.jpeg)
+![3|banner](img/ce_3.jpeg)
+![4|banner](img/ce_4.jpeg)
+![5|banner](img/ce_5.jpeg)
+![6|banner](img/ce_6.jpeg)
+![7|banner](img/ce_7.jpeg)
+![8|banner](img/ce_8.jpeg)
+![9|banner](img/ce_9.jpeg)
+![10|banner](img/ce_10.jpeg)
