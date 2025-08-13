@@ -281,6 +281,8 @@ function enter_project_page(src, updateHash) {
   $(div_walls[global_index]).children('.wall_paintings').disappear();
   $.get(src, function(markdown) {
     var html = marked.parse(markdown);
+    // Make all links open in new tabs
+    html = html.replace(/<a /g, '<a target="_blank" ');
     $(div_walls[global_index]).children('.wall_content').html(html).appear();
     checkBorderForViewports();
     addImageModalHandlers();
