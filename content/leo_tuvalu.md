@@ -43,10 +43,10 @@ The clinic also served as an experimental venue for all the disciplines at GSAPP
 - Presentation mode for the interactive experience, showing only the joystick
 
 
-<div class="img-group-container">
-<img src="img/leo-tuvalu/final_list.PNG" alt="Audio Selection List" class="img-group">
-<img src="img/leo-tuvalu/final_menu.PNG" alt="Menu Options" class="img-group">
-<img src="img/leo-tuvalu/final_bonk.PNG" alt="Location Details Screen" class="img-group">
+<div class="image_carousel">
+<img src="img/leo-tuvalu/final_list.PNG" alt="Audio Selection List">
+<img src="img/leo-tuvalu/final_menu.PNG" alt="Menu Options">
+<img src="img/leo-tuvalu/final_bonk.PNG" alt="Location Details Screen">
 </div>
 
 ## Technology Highlights
