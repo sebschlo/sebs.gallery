@@ -9,9 +9,9 @@
 
 ## Provocation 
 
-#### “The electronic archive, by allowing the formation of new prosthetic socialities, denaturalizes the relationship of memory and the archive, making the (interactive) archive the basis of collective memory, rather than leaving memory as the substrate which guarantees the ethical value of the archive. We are thus entering an era in which collective memory and the archive have mutually formative possibilities.”
+The Pacific island-nation of Tuvalu is expected to be one of the first countries in the world to lose its landmass to the climate collapse. The three coral islands and six atolls that make up the country, inhabited by 12,000 people, have a total land mass of less than 26 sq km. With an alarming rate of sea-level rise at 3.9 mm per year (twice the global average), the nation re-articulates itself beyond the threat of submergence. 
 
-##### - Archive and Aspiration by Arjun Appadurai
+During the COP27 climate summit, Tuvalu's Minister, Simon Kofe, announced the nation-wide effort to record the entirety of Tuvalu via a digital twin in preparation for a worst-case scenario.
 
 ![recording|banner](img/leo-tuvalu/tuv2.JPG)
 
@@ -19,7 +19,7 @@
 
 LeoTuvalu is an iOS app that engages situated experience via ambisonic field recording and binaural spatial audio reproduction. It offers novel sensory interfaces to recall and re-imagine the rhythms of Tuvalu’s tides, winds, and human activities as a form of living archive. These sonic traces preserve not merely environmental moments, but serve as speculative instrument, mapping memory to space and envisioning modes of connection across physical and digital realms.
 
-An ambisonic microphone was used to capture soundscapes spanning Tuvalu’s natural and social environments, from waves crashing on coral beaches to a cook scraping a coconut. The arbitrary, serendipitous nature of what was recorded illustrates the impossibility of creating any kind of authoritative, universal record of a place. Memories, by contrast, are a living process in a collective mind. Memories are subtly reshaped on each remembrance, eventually becoming myth. Precision is not the point. This project explores how spatial audio can act as an index into our own memories, countering the trend Arjun Appadurai describes of archives attempting to represent ground truth, or wholly capture the essence of their subject.
+An ambisonic microphone was used to capture soundscapes spanning Tuvalu’s natural and social environments, from waves crashing on coral beaches to a cook scraping a coconut. The arbitrary, serendipitous nature of what was recorded illustrates the impossibility of creating any kind of authoritative, universal record of a place. Memories, by contrast, are a living process in a collective mind. Memories are subtly reshaped on each remembrance, eventually becoming myth. Precision is not the point. This project explores how spatial audio can act as an index into our own memories, countering the trend Arjun Appadurai describes: “The electronic archive, by allowing the formation of new prosthetic socialities, denaturalizes the relationship of memory and the archive, making the (interactive) archive the basis of collective memory, rather than leaving memory as the substrate which guarantees the ethical value of the archive. We are thus entering an era in which collective memory and the archive have mutually formative possibilities.”
 
 Ambisonic field recording consists of using four microphones pointed outward to capture the differences in sound emanating from different directions surrounding the receiver. Sophisticated audio rendering algorithms allow the recreation of the experience with headphones capable of tracking the listener’s head orientation and updating how sound plays from a particular location as the listener moves. The recordings from the island were carefully arranged on a virtual plane that can be navigated through the app, continuously updating the spatial relationships between source and listener. With no visual aid, the experience elicits an immersive sound-based exploration, where physical, virtual, and mnemonic space are overlaid, allowing the recreation or re-imagination of the landscape through soundscape. 
 
@@ -73,3 +73,9 @@ For the interactive experience, presentation mode hides all the configuration op
 
 ![recording|banner](img/leo-tuvalu/eflux.jpeg)
 *Presentation at **e-flux** in New York*
+
+### References
+
+######  Simon Kofe,  “Rising sea levels force Tuvalu to move to the Metaverse: COP27 speech, ” accessed June 1, 2025, https://www.youtube.com/watch?v=lXpeO5BgAOM
+
+######  Brouwer, Joke, Arjen Mulder, Susan Charlton, and V2_, eds. Information Is Alive: Art and Theory on Archiving and Retrieving Data] ; [Published on the Occasion of the Dutch Electronic Art Festival 2003 on Data Knitting (25 February - 10 March 2003), Organised by V2_. Rotterdam: V2/NAi Publishers, 2003.
