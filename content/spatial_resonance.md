@@ -12,7 +12,7 @@
 
 ## Provocation
 
-### "Indeed, it [the cell phone] has taken over much of what used to be defined as the responsibility of shelter in terms of sense of security, space, orientation, and representation." [^1] Both at home and in public, we are often absorbed by our devices, dissociated from physical reality and algorithmically siloed off to our assigned echo chambers. How can we feel safer and more comfortable in the world, so as to not require constant shielding and distraction from it? How can we consume digital content together and avoid polarization? What role can the built environment play in the pursuit of these goals?
+#### "Indeed, it [the cell phone] has taken over much of what used to be defined as the responsibility of shelter in terms of sense of security, space, orientation, and representation." [^1] Both at home and in public, we are often absorbed by our devices, dissociated from physical reality and algorithmically siloed off to our assigned echo chambers. How can we feel safer and more comfortable in the world, so as to not require constant shielding and distraction from it? How can we consume digital content together and avoid polarization? What role can the built environment play in the pursuit of these goals?
 
 <iframe
     src="https://www.youtube.com/embed/3uu9KT1T774?si=0IIEud-UnVXOmwkH&amp;controls=0"
@@ -198,9 +198,9 @@ This semester, I got to improving the app for an actual user experience and star
 
 Some of the first prompts produced by Icebreaker:
 
-### "Sebastian and Badriyah, if you were tasked with designing a new form of interactive art that could only be experienced under the vast expanse of the night sky, what would you create and how would you invite others to engage with it?"
+* ### "Sebastian and Badriyah, if you were tasked with designing a new form of interactive art that could only be experienced under the vast expanse of the night sky, what would you create and how would you invite others to engage with it?"
 
-### "Hey Manas and Vaibhav, if you could design a movie in which the world of art and architecture comes alive and starts interacting with humans, what wild and whimsical story would you both dream up? 🎨🏛️📽️"
+* ### "Hey Manas and Vaibhav, if you could design a movie in which the world of art and architecture comes alive and starts interacting with humans, what wild and whimsical story would you both dream up? 🎨🏛️📽️"
 
 ![First Icebreaker Prompts](/img/spatial-resonance/proto.jpeg)
 
@@ -219,22 +219,22 @@ My vision for this project is that people would download the app and fill out th
 
 ## References
 
-[^1]: Beatriz Colomina, Mark Wigley. _Are We Human? Notes on an Archaeology of Design_ Zürich, Switzerland: Lars Müller Publishers, 2016.
+###### [^1]: Beatriz Colomina, Mark Wigley. _Are We Human? Notes on an Archaeology of Design_ Zürich, Switzerland: Lars Müller Publishers, 2016.
 
-[^2]: Nick Bilton. _Disruptions: More Connected, Yet More Alone_ https://archive.nytimes.com/bits.blogs.nytimes.com/2013/09/01/disruptions-more-connected-yet-more-alone/
-
-[^3]: _Clearspace_ https://www.getclearspace.com/
-
-[^4]: Getting Started with iBeacon. (2014). Apple https://developer.apple.com/ibeacon/Getting-Started-with-iBeacon.pdf
-
-[^5]: Cheong, Jin Hyun, Zainab Molani, Sushmita Sadhukha, and Luke J. Chang. "Synchronized Affect in Shared Experiences Strengthens Social Connection." _Communications Biology_ 6, no. 1 (October 28, 2023): 1099. https://doi.org/10.1038/s42003-023-05461-2
-
-[^6]: Kearns, M., & Roth, A. (2020). The ethical algorithm: The science of socially aware algorithm design. Oxford University Press.
-
-[^7]: Pouw, W. T. J. L., Van Gog, T., & Paas, F. (2014). An Embedded and Embodied Cognition Review of Instructional Manipulatives. Educational Psychology Review, 26(1), 51–72. https://doi.org/10.1007/s10648-014-9255-5
-
-[^8]: Kwet, M. (2019, June 14). Opinion | In Stores, Secret Bluetooth Surveillance Tracks Your Every Move. The New York Times. https://www.nytimes.com/interactive/2019/06/14/opinion/bluetooth-wireless-tracking-privacy.html
-
-[^9]: Schimanski, C.-E. (2018, March 6). Location Awareness in IoT with Beacon Technology. Medium. https://medium.com/@cayeric/location-awareness-in-iot-with-beacon-technology-2803f48a4e8c
-
-[^10]: https://calmtech.com/
+###### [^2]: Nick Bilton. _Disruptions: More Connected, Yet More Alone_ https://archive.nytimes.com/bits.blogs.nytimes.com/2013/09/01/disruptions-more-connected-yet-more-alone/
+ 
+###### [^3]: _Clearspace_ https://www.getclearspace.com/
+ 
+###### [^4]: Getting Started with iBeacon. (2014). Apple https://developer.apple.com/ibeacon/Getting-Started-with-iBeacon.pdf
+ 
+###### [^5]: Cheong, Jin Hyun, Zainab Molani, Sushmita Sadhukha, and Luke J. Chang. "Synchronized Affect in Shared Experiences Strengthens Social Connection." _Communications Biology_ 6, no. 1 (October 28, 2023): 1099. https://doi.org/10.1038/s42003-023-05461-2
+ 
+###### [^6]: Kearns, M., & Roth, A. (2020). The ethical algorithm: The science of socially aware algorithm design. Oxford University Press.
+ 
+###### [^7]: Pouw, W. T. J. L., Van Gog, T., & Paas, F. (2014). An Embedded and Embodied Cognition Review of Instructional Manipulatives. Educational Psychology Review, 26(1), 51–72. https://doi.org/10.1007/s10648-014-9255-5
+ 
+###### [^8]: Kwet, M. (2019, June 14). Opinion | In Stores, Secret Bluetooth Surveillance Tracks Your Every Move. The New York Times. https://www.nytimes.com/interactive/2019/06/14/opinion/bluetooth-wireless-tracking-privacy.html
+ 
+###### [^9]: Schimanski, C.-E. (2018, March 6). Location Awareness in IoT with Beacon Technology. Medium. https://medium.com/@cayeric/location-awareness-in-iot-with-beacon-technology-2803f48a4e8c
+ 
+###### [^10]: https://calmtech.com/
