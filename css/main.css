@@ -257,7 +257,9 @@ a {
   justify-content: center;
   position: absolute;
   z-index: -1;
-  height: 90%;
+  /* height: 85%; */
+  top: 30px;
+  bottom: 100px;
   width: 100%;
   font-family: 'Funnel Display', sans-serif;
   font-weight: lighter;
@@ -481,7 +483,7 @@ b {
 
 #div_wall1 {
   margin-left: 35%;
-  width: 50%;
+  width: 40%;
 }
 
 #div_wall2 {
