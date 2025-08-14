@@ -245,22 +245,31 @@ function vid_enter_ended() {
 };
 
 
-// Main stage button listeners
+// Main stage navigation update
 function update_nav_buttons() {
-  $('.bottom-navigator span').css({'opacity' : '0.4'});
-  $('.bottom-navigator').appear();
-  $('.bottom-navigator').find('span').eq(global_index).css({'opacity':'1.0'});
-
-  // Arrow buttons
+  // Show left menu when in gallery
+  if (global_index >= 0) {
+    $('#left-menu').removeClass('hidden');
+  }
+  
+  // Make sure we're in wall view (not project view)
+  $('#close-project-controls').addClass('hidden');
+  $('.turn-controls').removeClass('hidden');
+  
+  // Update active menu section
+  $('.menu-section').removeClass('active');
+  $(`.menu-section[data-wall="${global_index}"]`).addClass('active');
+  
+  // Update turn button states
   if (global_index == vid_walls.length - 1) {
-    $('#btn_left').disappear();
-    $('#btn_right').appear();
+    $('#turn-left').addClass('disabled');
+    $('#turn-right').removeClass('disabled');
   } else if (global_index == 0) {
-    $('#btn_left').appear();
-    $('#btn_right').disappear();
+    $('#turn-left').removeClass('disabled');
+    $('#turn-right').addClass('disabled');
   } else {
-    $('#btn_left').appear();
-    $('#btn_right').appear();
+    $('#turn-left').removeClass('disabled');
+    $('#turn-right').removeClass('disabled');
   }
 }
 
@@ -294,9 +303,11 @@ function enter_project_page(src, updateHash) {
     console.error('Error fetching markdown:', error);
   })
   $(div_walls[global_index]).scrollTop(0);
-  $('.btn_nav').disappear();
-  $('.bottom-navigator').disappear();
-  $('#btn_close').appear();
+  $('#left-menu').removeClass('hidden');
+  
+  // Show close project button and hide turn buttons
+  $('#close-project-controls').removeClass('hidden');
+  $('.turn-controls').addClass('hidden');
 }
 
 $('.btn_painting').on('click', function() {
@@ -317,7 +328,10 @@ function leave_project_page(updateHash) {
     window.location.hash = hash_nav[global_index];
   }
   
-  $('#btn_close').disappear();
+  // Hide close project button and show turn buttons again
+  $('#close-project-controls').addClass('hidden');
+  $('.turn-controls').removeClass('hidden');
+  $('#left-menu').removeClass('hidden');
   update_nav_buttons();
 }
 
@@ -325,10 +339,12 @@ $('#btn_close').on('click', function() {
   leave_project_page();
 });
 
-// Navigation and utility buttons
-$('#btn_left').on('click', function () {
-  mixpanel.track('btn_next_click', {'current_page': global_index});
-  if (global_index+1 < vid_walls.length && !in_transition) {
+// New navigation system handlers
+$('#turn-left').on('click', function () {
+  if ($(this).hasClass('disabled') || in_transition) return;
+  
+  mixpanel.track('turn_left_click', {'current_page': global_index});
+  if (global_index+1 < vid_walls.length) {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden');
     var transVideo = $(vid_transN_f[global_index]).removeClass('hidden').get(0);
@@ -337,16 +353,92 @@ $('#btn_left').on('click', function () {
   }
 });
 
-$('#btn_right').on('click', function () {
-  mixpanel.track('btn_back_click', {'current_page': global_index});
-  if (global_index-1 >= 0 && !in_transition) {
+$('#turn-right').on('click', function () {
+  if ($(this).hasClass('disabled') || in_transition) return;
+  
+  mixpanel.track('turn_right_click', {'current_page': global_index});
+  if (global_index-1 >= 0) {
     in_transition = true;
     $(vid_walls[global_index]).addClass('hidden');
     var transVideo = $(vid_transN_r[global_index-1]).removeClass('hidden').get(0);
     playVideo(transVideo);
     $(div_walls[global_index]).removeClass('appear').addClass('disappear');
-  };
+  }
 });
+
+// Menu section click handlers
+$('.menu-title').on('click', function() {
+  var wallIndex = parseInt($(this).parent().attr('data-wall'));
+  mixpanel.track('menu_section_click', {'wall': wallIndex});
+  
+  if (wallIndex !== global_index && !in_transition) {
+    switch_to_index(wallIndex);
+  }
+});
+
+// Submenu item click handlers  
+$('.submenu-item').on('click', function() {
+  var projectName = $(this).attr('data-project');
+  var wallIndex = parseInt($(this).closest('.menu-section').attr('data-wall'));
+  
+  mixpanel.track('submenu_item_click', {'project': projectName, 'wall': wallIndex});
+  
+  // First switch to the wall if not already there
+  if (wallIndex !== global_index && !in_transition) {
+    switch_to_index(wallIndex);
+    // Delay project opening to allow wall transition
+    setTimeout(function() {
+      enter_project_page('content/' + projectName + '.md');
+    }, 100);
+  } else {
+    // Already on the right wall, open project directly
+    enter_project_page('content/' + projectName + '.md');
+  }
+});
+
+// Hover functionality for submenus
+$('.menu-section').hover(
+  function() {
+    // Mouse enter
+    var $submenu = $(this).find('.submenu');
+    if ($submenu.length > 0) {
+      // Clear any existing timeout
+      clearTimeout($(this).data('hideTimeout'));
+      
+      // Show submenu with animation
+      $submenu.addClass('show');
+    }
+  },
+  function() {
+    // Mouse leave
+    var $submenu = $(this).find('.submenu');
+    var $section = $(this);
+    
+    if ($submenu.length > 0) {
+      // Set timeout to hide submenu after delay
+      var hideTimeout = setTimeout(function() {
+        $submenu.removeClass('show');
+      }, 200); // 200ms delay
+      
+      $section.data('hideTimeout', hideTimeout);
+    }
+  }
+);
+
+// Prevent submenu from hiding when hovering over it
+$('.submenu').hover(
+  function() {
+    // Cancel hide timeout when hovering over submenu
+    clearTimeout($(this).closest('.menu-section').data('hideTimeout'));
+  },
+  function() {
+    // Hide submenu when leaving it
+    var $submenu = $(this);
+    setTimeout(function() {
+      $submenu.removeClass('show');
+    }, 200);
+  }
+);
 
 // Update mute button click handler
 $('#btn_mute').on('click', function() {
@@ -412,32 +504,7 @@ if (window.mobileAndTabletcheck()) {
     $(this).attr('autoplay', '');
   });
 
-  // Move arrow buttons into the mobile corner-buttons row
-  var $corner = $('.corner-buttons');
-  $corner.removeClass('corner-buttons').addClass('corner-buttons-mobile');
-
-  // Adjust navigation arrows for mobile: place them on either side of the centered buttons
-  $('#btn_left')
-    .appendTo($corner)
-    .removeClass('centered')
-    .css({
-      'position': 'absolute',
-      'top': '50%',
-      'left': '20px',
-      'transform': 'translateY(-50%)'
-    });
-
-  $('#btn_right')
-    .appendTo($corner)
-    .removeClass('centered')
-    .css({
-      'position': 'absolute',
-      'top': '50%',
-      'right': '20px',
-      'transform': 'translateY(-50%)'
-    });
-
-  $('.bottom-navigator').addClass('bottom-navigator-mobile');
+  // Mobile specific setup - no changes needed for new menu as CSS handles it
   $('.centered_wrapper').css({'padding-right' : '40px'});
   $('.vid_wall').addClass('fullscreen-bg_img-mobile');
   $('.wall_instance').addClass('wall_instance_mobile');
