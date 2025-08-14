@@ -102,6 +102,16 @@
     </div>
 
 
+    <!-- Mobile Hamburger Button -->
+    <button id="mobile-menu-toggle" class="mobile-menu-toggle hidden">
+      <i data-lucide="menu" class="lucide-icon"></i>
+    </button>
+
+    <!-- Mobile Close Project Button -->
+    <button id="close-project-button" class="mobile-menu-toggle hidden">
+      <i data-lucide="x" class="lucide-icon"></i>
+    </button>
+
     <!-- The Left Navigation Menu -->
     <nav id="left-menu" class="left-menu hidden">
       <!-- Gallery Title -->
@@ -141,11 +151,16 @@
       <div class="nav-sections">
         
         <div class="menu-section" data-wall="0">
-          <div class="menu-title">About</div>
+          <div class="menu-title">
+            <span class="menu-text">About</span>
+          </div>
         </div>
         
         <div class="menu-section" data-wall="1">
-          <div class="menu-title">Computational Design</div>
+          <div class="menu-title">
+            <span class="menu-text">Computational Design</span>
+            <i data-lucide="chevron-down" class="expand-arrow lucide-icon"></i>
+          </div>
           <div class="submenu">
             <div class="submenu-item" data-project="spatial_resonance">Spatial Resonance</div>
             <div class="submenu-item" data-project="leo_tuvalu">LeoTuvalu</div>
@@ -157,7 +172,10 @@
         </div>
         
         <div class="menu-section" data-wall="2">
-          <div class="menu-title">Material Design</div>
+          <div class="menu-title">
+            <span class="menu-text">Material Design</span>
+            <i data-lucide="chevron-down" class="expand-arrow lucide-icon"></i>
+          </div>
           <div class="submenu">
             <div class="submenu-item" data-project="cuerpo_exquisito">Cuerpo exquisito</div>
             <div class="submenu-item" data-project="modulith">Modulith</div>
@@ -167,7 +185,10 @@
         </div>
         
         <div class="menu-section" data-wall="3">
-          <div class="menu-title">Professional Work</div>
+          <div class="menu-title">
+            <span class="menu-text">Professional Work</span>
+            <i data-lucide="chevron-down" class="expand-arrow lucide-icon"></i>
+          </div>
           <div class="submenu">
             <div class="submenu-item" data-project="breakfast">BREAKFAST Studio</div>
             <div class="submenu-item" data-project="academia">Academia.edu</div>
@@ -177,7 +198,9 @@
         </div>
         
         <div class="menu-section" data-wall="4">
-          <div class="menu-title">Contact</div>
+          <div class="menu-title">
+            <span class="menu-text">Contact</span>
+          </div>
         </div>
       </div>
     </nav>
@@ -204,7 +227,7 @@
       <div id="div_wall2" class="wall_instance hidden">
         <div class="wall_content hidden"></div>
         <div class="wall_paintings">
-          <h1>Computational Design Practice</h1>
+          <h1>Computational Design Projects</h1>
           <div>
             <h3>Spatial Resonance</h3>
             <a class="btn_painting" src="content/spatial_resonance.md" data-info="Spatial Interfaces mediating IRL Interactions">
@@ -252,7 +275,7 @@
       <div id="div_wall3" class="wall_instance hidden">
         <div class="wall_content hidden"></div>
         <div class="wall_paintings">
-          <h1>Material Design Practice</h1>
+          <h1>Material Design Projects</h1>
           <div>
             <h3>Cuerpo exquisito</h3>
             <a class="btn_painting" src="content/cuerpo_exquisito.md" data-info="Exploration of bodies in space during the pandemic via the surrealist notion of the exquisite corpse">
