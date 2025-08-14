@@ -194,6 +194,7 @@ function switch_to_index(index) {
     'current_page': global_index,
     'target_page': index
   });
+  $('#scroll-arrow').addClass('hidden');
   $('#intro_wall').remove();
   $('#outside_audio').remove();
   $('#btn_play').remove();
@@ -455,6 +456,7 @@ $('#turn-left').on('click', function () {
   mixpanel.track('turn_left_click', {'current_page': global_index});
   if (global_index+1 < vid_walls.length) {
     in_transition = true;
+    $('#scroll-arrow').addClass('hidden');
     $(vid_walls[global_index]).addClass('hidden');
     var transVideo = $(vid_transN_f[global_index]).removeClass('hidden').get(0);
     playVideo(transVideo);
@@ -469,6 +471,7 @@ $('#turn-right').on('click', function () {
   mixpanel.track('turn_right_click', {'current_page': global_index});
   if (global_index-1 >= 0) {
     in_transition = true;
+    $('#scroll-arrow').addClass('hidden');
     $(vid_walls[global_index]).addClass('hidden');
     var transVideo = $(vid_transN_r[global_index-1]).removeClass('hidden').get(0);
     playVideo(transVideo);
