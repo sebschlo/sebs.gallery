@@ -1,15 +1,59 @@
 // $.ajaxSetup({ cache: false });
 
-// Show and hide scroll fold border
+// Show and hide scroll fold border and scroll arrow
 function checkBorderForViewports() {
-  $('.wall_instance').each(function() {
-    if ($(this).scrollTop() + $(this).innerHeight() >= ($(this)[0].scrollHeight - 10)) {
-      $(this).css('border-bottom', 'none'); // Remove the border when scrolled to the bottom
+  // Safety check: make sure site is initialized
+  if (typeof global_index === 'undefined' || global_index < 0 || !div_walls || div_walls.length === 0) {
+    return;
+  }
+  
+  var $currentWall = $(div_walls[global_index]);
+  if (!$currentWall.length || !$currentWall.is(':visible')) {
+    return;
+  }
+  
+  var scrollTop = $currentWall.scrollTop();
+  var wallHeight = $currentWall.innerHeight();
+  var contentHeight = $currentWall[0].scrollHeight;
+  var isAtBottom = scrollTop + wallHeight >= (contentHeight - 10);
+  var hasScrollableContent = contentHeight > wallHeight;
+  
+  if (hasScrollableContent) {
+    if (isAtBottom) {
+      $currentWall.css('border-bottom', 'none');
+      $('#scroll-arrow').addClass('hidden');
     } else {
-      $(this).css('border-bottom', '1px solid rgb(0, 0, 0, 0.5)'); // Add the border back when not at the bottom
+      $currentWall.css('border-bottom', '1px solid rgb(0, 0, 0, 0.5)');
+      $('#scroll-arrow').removeClass('hidden'); 
     }
-  });
+  } else {
+    // No scrollable content: no border, no arrow
+    $currentWall.css('border-bottom', 'none');
+    $('#scroll-arrow').addClass('hidden');
+  }
 } 
+
+function positionScrollArrow() {
+  var $currentWall = $(div_walls[global_index]);
+  
+  if (!$currentWall.is(':visible')) {
+    return;
+  }
+  
+  var wallOffset = $currentWall.offset();
+  var wallWidth = $currentWall.outerWidth();
+  
+  var arrowLeft = wallOffset.left + (wallWidth / 2);
+  
+  $('#scroll-arrow').css({
+    'left': arrowLeft + 'px',
+    'transform': 'translateX(-50%)'
+  });
+  
+  // Initialize lucide icons for the arrow
+  lucide.createIcons();
+}
+
 checkBorderForViewports()
 $('.wall_instance').on('scroll', function() {
   checkBorderForViewports();
@@ -170,6 +214,13 @@ function switch_to_index(index) {
   
   update_nav_buttons();
   
+  // Position scroll arrow for new wall and add hover handlers
+  setTimeout(function() {
+    positionScrollArrow();
+    addPaintingHoverHandlers();
+    checkBorderForViewports(); // Set state for new wall
+  }, 200);
+  
   // Hide mobile close project button when switching to wall view
   if (mobile_site) {
     $('#close-project-button').addClass('hidden');
@@ -261,6 +312,13 @@ function vid_enter_ended() {
   
   update_nav_buttons();
   
+  // Position scroll arrow for initial wall and add hover handlers
+  setTimeout(function() {
+    positionScrollArrow();
+    addPaintingHoverHandlers();
+    checkBorderForViewports(); // Set initial state now that gallery is fully loaded
+  }, 200); // Slightly longer delay to ensure everything is ready
+  
   // Ensure hamburger button is shown on mobile (in case mobile detection happened after video setup)
   if (mobile_site) {
     $('#mobile-menu-toggle').removeClass('hidden');
@@ -318,6 +376,9 @@ function enter_project_page(src, updateHash) {
   
   mixpanel.track('painting_entered', {'page': src});
   $(div_walls[global_index]).children('.wall_paintings').disappear();
+  
+  $('#scroll-arrow').addClass('hidden');
+  
   $.get(src, function(markdown) {
     var html = marked.parse(markdown);
     // Make all links open in new tabs
@@ -372,6 +433,12 @@ function leave_project_page(updateHash) {
   if (mobile_site) {
     $('#close-project-button').addClass('hidden');
   }
+  
+  setTimeout(function() {
+    positionScrollArrow();
+    addPaintingHoverHandlers();
+    checkBorderForViewports();
+  }, 200);
   
   update_nav_buttons();
 }
@@ -572,6 +639,11 @@ $('.vid_trans_f').each(function(index) {
     $(div_walls[global_index]).appear();
     in_transition = false;
     update_nav_buttons();
+    setTimeout(function() {
+      positionScrollArrow();
+      addPaintingHoverHandlers();
+      checkBorderForViewports();
+    }, 200);
     updating_hash_programmatically = true;
     window.location.hash = hash_nav[global_index];
     mixpanel.track('vid_trans_f_end');
@@ -586,10 +658,20 @@ $('.vid_trans_r').each(function(index) {
     $(div_walls[global_index]).appear();
     in_transition = false;
     update_nav_buttons();
+    setTimeout(function() {
+      positionScrollArrow();
+      addPaintingHoverHandlers();
+      checkBorderForViewports();
+    }, 200);
     updating_hash_programmatically = true;
     window.location.hash = hash_nav[global_index];
     mixpanel.track('vid_trans_r_end');
   };
+});
+
+// Window resize handler to reposition arrow
+$(window).on('resize', function() {
+  setTimeout(positionScrollArrow, 100);
 });
 
 // HANDLE MOBILE - rest of mobile setup
@@ -599,6 +681,7 @@ if (mobile_site) {
   
   // Add mobile class to body for CSS targeting
   $('body').addClass('mobile-site');
+
 
   // On mobile, still keep videos but make sure they can autoplay
   $('.audio').each(function() {
@@ -691,7 +774,6 @@ function processImageModifiers(html) {
     }
   });
   
-  console.log('Image processing complete');
   return $content.html();
 }
 
@@ -703,3 +785,28 @@ function addImageModalHandlers() {
     openImageModal($(this).attr('src'));
   });
 }
+
+// Add precise hover detection for painting images and inject "see more" text as real HTML
+function addPaintingHoverHandlers() {
+  // Remove any existing hover elements and handlers
+  $('.btn_painting .see-more-overlay, .btn_painting .see-more-text').remove();
+  $('.btn_painting img').off('mousemove.hover mouseenter.hover mouseleave.hover');
+  
+  $('.btn_painting').each(function() {
+    var $btn = $(this);
+    
+    // Add real HTML elements for overlay and text
+    $btn.append('<div class="see-more-overlay"></div>');
+    $btn.append('<div class="see-more-text">see more...</div>');
+  });
+  
+  $('.btn_painting img').on('mouseenter.hover', function(e) {
+      var $btn = $(this).closest('.btn_painting');
+      $btn.find('.see-more-overlay, .see-more-text').css('opacity', '1');
+    })
+    .on('mouseleave.hover', function(e) {
+      var $btn = $(this).closest('.btn_painting');
+      $btn.find('.see-more-overlay, .see-more-text').css('opacity', '0');
+    });
+}
+
