@@ -424,6 +424,7 @@ a {
   width: 100px;
   white-space: normal;
   word-wrap: break-word;
+  hyphens: auto;
   line-height: 1.3;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -479,7 +480,7 @@ b {
 }
 
 #div_wall1 {
-  margin-left: 25%;
+  margin-left: 35%;
   width: 50%;
 }
 
@@ -499,7 +500,7 @@ b {
 }
 
 #div_wall5 {
-  margin-left: 25%;
+  margin-left: 40%;
   width: 53%;
 }
 #div_wall5 img {

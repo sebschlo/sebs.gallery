@@ -1,4 +1,3 @@
-// $.ajaxSetup({ cache: false });
 
 // Show and hide scroll fold border and scroll arrow
 function checkBorderForViewports() {
@@ -448,7 +447,7 @@ $('#btn_close').on('click', function() {
   closeMobileMenu();
 });
 
-// New navigation system handlers
+// Navigation system handlers
 $('#turn-left').on('click', function () {
   if ($(this).hasClass('disabled') || in_transition) return;
   
