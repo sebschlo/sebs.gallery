@@ -178,6 +178,35 @@ Author's custom styles
   opacity: 0;
 }
 
+.enter-button {
+  cursor: pointer;
+  background: rgba(227, 226, 226, 0.65);
+  backdrop-filter: blur(10px);
+  border-radius: 4px;
+  color: rgba(0, 0, 0, 0.8);
+  padding: 12px 20px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Funnel Display', sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.enter-button:hover {
+  background: rgba(227, 226, 226, 0.8);
+  transform: scale(1.05);
+}
+
+.enter-button .lucide-icon {
+  width: 20px;
+  height: 20px;
+}
+
 .centered_wrapper {
   text-align: center;
 }
@@ -732,19 +761,54 @@ http://www.phpied.com/delay-loading-your-print-css/
   max-width: 240px;
 }
 
+.gallery-title {
+  margin-bottom: 24px;
+  /* border-bottom: 2px solid rgba(0, 0, 0, 0.15); */
+}
+
+.gallery-title h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.9);
+  text-align: center;
+}
+
+.section-title {
+  margin: 0 0 15px 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
 .left-menu.hidden {
   display: none;
 }
 
 /* Commands Section at Top */
 .commands-section {
-  margin-bottom: 25px;
+  margin-bottom: 20px;
   padding-bottom: 20px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.turn-controls, .close-project-controls {
-  margin-bottom: 15px;
+.turn-controls, .close-project-controls, .action-buttons {
+  margin-bottom: 8px;
+}
+
+/* Close project button with inverted colors */
+.close-project-controls .turn-button {
+  background: rgba(0, 0, 0, 0.8);
+  color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.8);
+}
+
+.close-project-controls .turn-button:hover {
+  background: rgba(0, 0, 0, 1);
+  color: rgba(255, 255, 255, 1);
+  border-color: rgba(0, 0, 0, 1);
 }
 
 .turn-button {
@@ -785,39 +849,11 @@ http://www.phpied.com/delay-loading-your-print-css/
   background: transparent;
 }
 
-.action-buttons {
-  display: flex;
-  gap: 10px;
-}
 
-.action-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 2px;
-  color: rgba(0, 0, 0, 0.7);
-  text-decoration: none;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.action-button:hover {
-  color: rgba(0, 0, 0, 1);
-  border-color: rgba(0, 0, 0, 0.4);
-  background: rgba(0, 0, 0, 0.02);
-}
-
-.action-button.disabled {
-  color: rgba(0, 0, 0, 0.3);
-  cursor: not-allowed;
-}
-
-.action-button .lucide-icon {
-  width: 16px;
-  height: 16px;
+.mute-text {
+  font-size: 14px;
+  font-family: 'Funnel Display', sans-serif;
+  font-weight: 300;
 }
 
 
@@ -843,7 +879,7 @@ http://www.phpied.com/delay-loading-your-print-css/
 
 .menu-section.active .menu-title {
   color: rgba(0, 0, 0, 1);
-  font-weight: 500;
+  text-decoration: underline;
 }
 
 .submenu {
