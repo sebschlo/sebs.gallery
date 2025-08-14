@@ -259,7 +259,6 @@ a {
   z-index: -1;
   height: 90%;
   width: 100%;
-  margin-top: 0.5%;
   font-family: 'Funnel Display', sans-serif;
   font-weight: lighter;
   font-size: 16px;
@@ -269,7 +268,6 @@ a {
   overflow: auto;
   overflow: -moz-scrollbars-none;
   min-height: 100px;
-  border-bottom: 3px solid rgb(0, 0, 0, 0.2);
 }
 .wall_instance::-webkit-scrollbar { width: 0 !important }
 
@@ -336,14 +334,13 @@ a {
 
 .wall_paintings {
   padding: 0px 8px;
+  margin: 0;
 }
 
 .wall_paintings img {
-  max-width: 60%;
-  width: 60%;
-  max-height: 60%;
-  margin-bottom: 5px;
-  margin-top: 5px;
+  max-width: 100%;
+  width: 100%;
+  max-height: 60vh;
   transition: box-shadow 0.3s ease;
 }
 
@@ -367,17 +364,26 @@ a {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.btn_painting {
+/* Painting container for positioning */
+.wall_paintings > div {
   position: relative;
-  display: inline-block;
+  margin-bottom: 20px;
 }
 
-.btn_painting .see-more-overlay {
+.btn_painting {
+  position: relative;
+  display: block;
+  width: 70%;
+}
+
+/* Gray overlay exactly over image */
+.btn_painting::before {
+  content: '';
   position: absolute;
-  top: 5px; /* Account for img margin-top */
+  top: 0;
   left: 0;
-  width: 60%; /* Match img width */  
-  height: calc(100% - 10px); /* Account for img margins (5px top + 5px bottom) */
+  right: 0;
+  bottom: 0;
   background: rgba(227, 226, 226, 0.65);
   backdrop-filter: blur(10px);
   opacity: 0;
@@ -386,10 +392,12 @@ a {
   z-index: 15;
 }
 
-.btn_painting .see-more-text {
+/* "see more..." text over image */
+.btn_painting::after {
+  content: "see more...";
   position: absolute;
   top: 50%;
-  left: 30%; /* Center on the image area (60% width) */
+  left: 50%;
   transform: translate(-50%, -50%);
   opacity: 0;
   color: rgba(0, 0, 0, 0.8);
@@ -398,26 +406,16 @@ a {
   font-family: 'Funnel Display', sans-serif;
   transition: opacity 0.3s ease;
   pointer-events: none;
-  z-index: 20; /* Higher than the overlay */
+  z-index: 20;
   white-space: nowrap;
 }
 
-/* Hover text animation - positioned relative to image only */
-.wall_paintings > div {
-  position: relative;
-  margin-bottom: 30px;
-}
-
-.btn_painting {
-  position: relative;
-  display: block;
-}
-
-.btn_painting::after {
+/* Side info text positioned to the right of image */
+.wall_paintings > div::after {
   content: attr(data-info);
   position: absolute;
   top: 50%;
-  left: calc(60% + 10px);
+  left: calc(70% + 15px); /* Position right next to the 70% width image */
   transform: translateY(-50%);
   opacity: 0;
   color: rgb(127, 124, 124);
@@ -432,7 +430,14 @@ a {
   z-index: 100;
 }
 
+/* Show all effects when hovering over the button (image area only) */
+.btn_painting:hover::before,
 .btn_painting:hover::after {
+  opacity: 1;
+}
+
+/* Show side info when button is hovered */
+.wall_paintings > div:has(.btn_painting:hover)::after {
   opacity: 1;
 }
 
@@ -461,7 +466,6 @@ b {
 /* Wall Framing */
 .wall_instance div {
   min-width: 100px;
-  margin-bottom: 20px;
 }
 
 /* HACK FOR NASTY SAFARI BUG */
@@ -476,36 +480,26 @@ b {
 
 #div_wall1 {
   margin-left: 25%;
-  margin-bottom: 3%;
-  margin-top: 0%;
   width: 50%;
 }
 
 #div_wall2 {
   margin-left: 32%;
-  margin-bottom: 1%;
-  margin-top: 2%;
   width: 50%;
 }
 
 #div_wall3 {
   margin-left: 43%;
-  margin-bottom: 4%;
-  margin-top: 2%;
   width: 45%;
 }
 
 #div_wall4 {
   margin-left: 32%;
-  margin-bottom: 0%;
-  margin-top: 2%;
   width: 36%;
 }
 
 #div_wall5 {
   margin-left: 25%;
-  margin-bottom: 3%;
-  margin-top: 1%;
   width: 53%;
 }
 #div_wall5 img {
@@ -572,8 +566,8 @@ b {
   color: rgba(0, 0, 0, 0.4);
   font-size: 20px;
   bottom: 60px;
-  animation: bounce 2s infinite;
-  transition: opacity 0.3s ease;
+  animation: bounce 3s infinite;
+  transition: opacity 0.3s ease, left 0.6s ease;
   pointer-events: none;
   z-index: 50;
 }

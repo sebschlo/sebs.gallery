@@ -217,7 +217,7 @@ function switch_to_index(index) {
   // Position scroll arrow for new wall and add hover handlers
   setTimeout(function() {
     positionScrollArrow();
-    addPaintingHoverHandlers();
+    cleanupOldHoverElements();
     checkBorderForViewports(); // Set state for new wall
   }, 200);
   
@@ -315,7 +315,7 @@ function vid_enter_ended() {
   // Position scroll arrow for initial wall and add hover handlers
   setTimeout(function() {
     positionScrollArrow();
-    addPaintingHoverHandlers();
+    cleanupOldHoverElements();
     checkBorderForViewports(); // Set initial state now that gallery is fully loaded
   }, 200); // Slightly longer delay to ensure everything is ready
   
@@ -436,7 +436,7 @@ function leave_project_page(updateHash) {
   
   setTimeout(function() {
     positionScrollArrow();
-    addPaintingHoverHandlers();
+    cleanupOldHoverElements();
     checkBorderForViewports();
   }, 200);
   
@@ -641,7 +641,7 @@ $('.vid_trans_f').each(function(index) {
     update_nav_buttons();
     setTimeout(function() {
       positionScrollArrow();
-      addPaintingHoverHandlers();
+      cleanupOldHoverElements();
       checkBorderForViewports();
     }, 200);
     updating_hash_programmatically = true;
@@ -660,7 +660,7 @@ $('.vid_trans_r').each(function(index) {
     update_nav_buttons();
     setTimeout(function() {
       positionScrollArrow();
-      addPaintingHoverHandlers();
+      cleanupOldHoverElements();
       checkBorderForViewports();
     }, 200);
     updating_hash_programmatically = true;
@@ -786,27 +786,9 @@ function addImageModalHandlers() {
   });
 }
 
-// Add precise hover detection for painting images and inject "see more" text as real HTML
-function addPaintingHoverHandlers() {
-  // Remove any existing hover elements and handlers
-  $('.btn_painting .see-more-overlay, .btn_painting .see-more-text').remove();
+// Clean up any old hover elements (no longer needed)
+function cleanupOldHoverElements() {
+  $('.btn_painting .see-more-overlay, .btn_painting .see-more-text, .side-info').remove();
   $('.btn_painting img').off('mousemove.hover mouseenter.hover mouseleave.hover');
-  
-  $('.btn_painting').each(function() {
-    var $btn = $(this);
-    
-    // Add real HTML elements for overlay and text
-    $btn.append('<div class="see-more-overlay"></div>');
-    $btn.append('<div class="see-more-text">see more...</div>');
-  });
-  
-  $('.btn_painting img').on('mouseenter.hover', function(e) {
-      var $btn = $(this).closest('.btn_painting');
-      $btn.find('.see-more-overlay, .see-more-text').css('opacity', '1');
-    })
-    .on('mouseleave.hover', function(e) {
-      var $btn = $(this).closest('.btn_painting');
-      $btn.find('.see-more-overlay, .see-more-text').css('opacity', '0');
-    });
 }
 
