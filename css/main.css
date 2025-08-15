@@ -995,6 +995,7 @@ http://www.phpied.com/delay-loading-your-print-css/
   margin-left: 8px;
   transition: transform 0.3s ease;
   cursor: pointer;
+  padding: 8px;
 }
 
 .expand-arrow.rotated {

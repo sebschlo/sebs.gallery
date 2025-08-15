@@ -509,7 +509,7 @@ function closeMobileMenu() {
 // Menu section click handlers - handle both text clicks and arrow clicks
 $(document).on('click', '.menu-text, .menu-title', function(e) {
   // Don't trigger if clicking on expand arrow
-  if ($(e.target).hasClass('expand-arrow')) {
+  if ($(e.target).closest('.expand-arrow').length) {
     return;
   }
   
@@ -577,48 +577,50 @@ $(document).on('click', '.submenu-item', function() {
 });
 
 // Hover functionality for submenus
-$('.menu-section').hover(
-  function() {
-    // Mouse enter
-    var $submenu = $(this).find('.submenu');
-    if ($submenu.length > 0) {
-      // Clear any existing timeout
-      clearTimeout($(this).data('hideTimeout'));
+if (!mobile_site) {
+  $('.menu-section').hover(
+    function() {
+      // Mouse enter
+      var $submenu = $(this).find('.submenu');
+      if ($submenu.length > 0) {
+        // Clear any existing timeout
+        clearTimeout($(this).data('hideTimeout'));
+        
+        // Show submenu with animation
+        $submenu.addClass('show');
+      }
+    },
+    function() {
+      // Mouse leave
+      var $submenu = $(this).find('.submenu');
+      var $section = $(this);
       
-      // Show submenu with animation
-      $submenu.addClass('show');
+      if ($submenu.length > 0) {
+        // Set timeout to hide submenu after delay
+        var hideTimeout = setTimeout(function() {
+          $submenu.removeClass('show');
+        }, 200); // 200ms delay
+        
+        $section.data('hideTimeout', hideTimeout);
+      }
     }
-  },
-  function() {
-    // Mouse leave
-    var $submenu = $(this).find('.submenu');
-    var $section = $(this);
-    
-    if ($submenu.length > 0) {
-      // Set timeout to hide submenu after delay
-      var hideTimeout = setTimeout(function() {
+  );
+  
+  // Prevent submenu from hiding when hovering over it
+  $('.submenu').hover(
+    function() {
+      // Cancel hide timeout when hovering over submenu
+      clearTimeout($(this).closest('.menu-section').data('hideTimeout'));
+    },
+    function() {
+      // Hide submenu when leaving it
+      var $submenu = $(this);
+      setTimeout(function() {
         $submenu.removeClass('show');
-      }, 200); // 200ms delay
-      
-      $section.data('hideTimeout', hideTimeout);
+      }, 200);
     }
-  }
-);
-
-// Prevent submenu from hiding when hovering over it
-$('.submenu').hover(
-  function() {
-    // Cancel hide timeout when hovering over submenu
-    clearTimeout($(this).closest('.menu-section').data('hideTimeout'));
-  },
-  function() {
-    // Hide submenu when leaving it
-    var $submenu = $(this);
-    setTimeout(function() {
-      $submenu.removeClass('show');
-    }, 200);
-  }
-);
+  );
+}
 
 // Update mute button click handler
 $('#btn_mute').on('click', function() {
