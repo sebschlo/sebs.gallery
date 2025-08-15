@@ -1,7 +1,7 @@
 # Orpheus and Eurydice: Electromechanical Redux
 *Philadelphia, PA, 2014*
 
-<video autoplay loop muted preload="auto">
+<video autoplay loop muted playsinline preload="auto">
     <source src="img/mpy_descend.mov" type="video/mp4">
 </video>
 
@@ -38,7 +38,7 @@ For it to evoke the right feelings, we needed precise motion control. We designe
     <img src='img/mpy_top.jpeg' alt="">
 </div>
 
-<video autoplay loop muted preload="auto">
+<video autoplay loop muted playsinline preload="auto">
     <source src="img/mpy_above.m4v" type="video/mp4">
 </video>
 
