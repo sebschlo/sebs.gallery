@@ -679,6 +679,18 @@ $(window).on('resize', function() {
   setTimeout(positionScrollArrow, 100);
 });
 
+// Scroll arrow click handler
+$('#scroll-arrow').on('click', function() {
+  var $currentWall = $(div_walls[global_index]);
+  if ($currentWall.length) {
+    var scrollAmount = $currentWall.innerHeight() * 0.5; // Scroll by half viewport height
+    $currentWall.animate({
+      scrollTop: $currentWall.scrollTop() + scrollAmount
+    }, 500); // Smooth scroll
+    mixpanel.track('scroll_arrow_click');
+  }
+});
+
 // HANDLE MOBILE - rest of mobile setup
 if (mobile_site) {
   mixpanel.track('mobile_redirect');

@@ -543,7 +543,8 @@ b {
   bottom: 60px;
   animation: bounce 3s infinite;
   transition: opacity 0.3s ease, left 0.6s ease;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   z-index: 50;
 }
 
