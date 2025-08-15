@@ -733,7 +733,6 @@ if (mobile_site) {
   });
 
   // Mobile specific setup - show hamburger button when in gallery
-  $('.centered_wrapper').css({'padding-right' : '40px'});
   $('.vid_wall').addClass('fullscreen-bg_img-mobile');
   $('.wall_instance').addClass('wall_instance_mobile');
   

@@ -1131,6 +1131,12 @@ http://www.phpied.com/delay-loading-your-print-css/
   height: 48px;
 }
 
+.mobile-site .centered_wrapper {
+  padding-top: 45vh;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
 .mobile-site .gallery_wall {
   bottom: 20px;
 }
