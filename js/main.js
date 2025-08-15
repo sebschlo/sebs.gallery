@@ -84,6 +84,7 @@ var saved_scroll_position = 0;
 var updating_hash_programmatically = false; // Flag to prevent circular hash events
 var project_images = [];
 var current_image_index = -1;
+var gallery_audio_initialized = false;
 
 // Mobile detection - do this early
 function mobileAndTabletcheck() {
@@ -102,11 +103,31 @@ mixpanel.track('init');
 
 // Initialize audio state
 $(document).ready(function() {
-  // Set initial mute state
-  $('.audio').each(function() {
-    $(this).prop('muted', true);
+  // Load mute state from local storage, default to true (muted)
+  var savedMuteState = localStorage.getItem('gallery_muted');
+  var initialMuteState = savedMuteState !== null ? JSON.parse(savedMuteState) : true;
+  setAudioState(initialMuteState);
+
+  // Defer gallery audio initialization until first user interaction
+  $(document).one('click keydown', function() {
+    init_gallery_audio();
   });
 });
+
+// Helper function to initialize and play gallery audio safely on user interaction
+function init_gallery_audio() {
+  if (gallery_audio_initialized || global_index < 0) {
+    return;
+  }
+  
+  var insideAudio = $('#inside_audio').get(0);
+  if (insideAudio) {
+    insideAudio.play().catch(function(e) {
+      console.log('Audio play prevented:', e);
+    });
+    gallery_audio_initialized = true;
+  }
+}
 
 // Helper function to play videos on mobile
 function playVideo(videoElement) {
@@ -130,6 +151,7 @@ function playVideo(videoElement) {
 // Helper function to handle audio state
 function setAudioState(shouldMute) {
   muted = shouldMute;
+  localStorage.setItem('gallery_muted', muted);
   $('.audio').each(function() {
     $(this).prop('muted', muted);
   });
@@ -280,18 +302,17 @@ function enter_site() {
     $('#btn_mute').parent().removeClass('hidden');
     $('#btn_mute').removeClass('disabled'); // Enable mute button
     
-    // Start inside audio immediately and update mute state
+    // Start inside audio
     var insideAudio = $('#inside_audio').get(0);
-    insideAudio.muted = false;
     insideAudio.play().catch(function(e) {
       console.log('Audio play prevented:', e);
     });
+    gallery_audio_initialized = true;
     
-    // Update the mute button state to reflect audio is now playing
-    setAudioState(false);
+    // Apply stored mute state to all audio elements and UI
+    setAudioState(muted);
     
     var enterVideo = $('#vid_enter').removeClass('hidden').get(0);
-    enterVideo.muted = muted; // Use current mute state
     playVideo(enterVideo);
   }
   mixpanel.track('btn_enter_click');
