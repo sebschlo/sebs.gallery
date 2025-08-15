@@ -333,10 +333,9 @@ function vid_enter_ended() {
 function update_nav_buttons() {
   // Show left menu when in gallery (or hamburger on mobile)
   if (global_index >= 0) {
+    $('#left-menu').removeClass('hidden');
     if (mobile_site) {
       $('#mobile-menu-toggle').removeClass('hidden');
-    } else {
-      $('#left-menu').removeClass('hidden');
     }
   }
   
