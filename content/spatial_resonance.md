@@ -1,15 +1,6 @@
 # Spatial Resonance
 *New York, NY, 2025*
 
-[Fall Colloquium Proposal](/img/spatial-resonance/poster.png)
-
-[Download the App](https://testflight.apple.com/join/cfVqfe6g)
-
-[GSAPP Archive Page](https://gsapp-cdp.github.io/archive/projects/2025/spatial_resonance/)
-
-[See Slides](https://www.figma.com/deck/SLNc9ss1trxO4Wwk6afTNh/Colloq3-Final?node-id=1-34&t=nsQ9hun8s3G6ZxxE-1)
-
-
 ## Provocation
 
 #### "Indeed, it [the cell phone] has taken over much of what used to be defined as the responsibility of shelter in terms of sense of security, space, orientation, and representation." [^1] Both at home and in public, we are often absorbed by our devices, dissociated from physical reality and algorithmically siloed off to our assigned echo chambers. How can we feel safer and more comfortable in the world, so as to not require constant shielding and distraction from it? How can we consume digital content together and avoid polarization? What role can the built environment play in the pursuit of these goals?
@@ -216,6 +207,16 @@ My vision for this project is that people would download the app and fill out th
 
 
 <br></br>
+
+## Links
+
+[View Fall Colloquium Proposal Poster](/img/spatial-resonance/poster.png)
+
+[Download the App from TestFlight](https://testflight.apple.com/join/cfVqfe6g)
+
+[GSAPP Archive Page](https://gsapp-cdp.github.io/archive/projects/2025/spatial_resonance/)
+
+[See Final Review Slides](https://www.figma.com/deck/SLNc9ss1trxO4Wwk6afTNh/Colloq3-Final?node-id=1-34&t=nsQ9hun8s3G6ZxxE-1)
 
 ## References
 

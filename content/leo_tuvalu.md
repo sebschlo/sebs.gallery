@@ -1,10 +1,6 @@
 # LeoTuvalu
 *New York, NY, 2025*
 
-[Slide Deck](https://www.figma.com/deck/boHt6bGKyM6kh8qas8i44Y/Leo-Tuvalu-FINAL?node-id=1-568&viewport=-130%2C-62%2C0.61&t=T3DrGwBOJtTLj5zO-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1)
-
-[Download App Beta](https://testflight.apple.com/join/byDXFgeY)
-
 ![Banner|banner](img/leo-tuvalu/banner.jpeg)
 
 ## Provocation 
@@ -73,6 +69,12 @@ For the interactive experience, presentation mode hides all the configuration op
 
 ![recording|banner](img/leo-tuvalu/eflux.jpeg)
 *Presentation at **e-flux** in New York*
+
+### Links
+
+[Final Review Slide Deck](https://www.figma.com/deck/boHt6bGKyM6kh8qas8i44Y/Leo-Tuvalu-FINAL?node-id=1-568&viewport=-130%2C-62%2C0.61&t=T3DrGwBOJtTLj5zO-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1)
+
+[Download the App from TestFlight](https://testflight.apple.com/join/byDXFgeY)
 
 ### References
 
