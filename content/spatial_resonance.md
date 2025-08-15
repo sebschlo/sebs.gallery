@@ -19,8 +19,7 @@
 <br></br>
 We can observe from Google Trends that people are concerned about their phone use, and likely find it problematic. Interest in terms such as "phone addiction" and "digital detox" are on a steady climb. It is interesting to note the dip in the former during the COVID pandemic and a sharp rise in the latter right thereafter.
 
-<img src="/img/spatial-resonance/google_trends.png" alt="Google Trends data showing interest in 'phone addiction' and 'digital detox' over time" style="border: 1px solid #ccc; padding: 10px;">
-
+![Google Trends data showing interest in 'phone addiction' and 'digital detox' over time|banner](/img/spatial-resonance/google_trends.png)
 
 
 ---
@@ -28,19 +27,21 @@ We can observe from Google Trends that people are concerned about their phone us
 
 ## Attempts at Addressing the Problem
 
-![](/img/spatial-resonance/attempts.png)
+![Addressing Phone Addiction|banner](/img/spatial-resonance/attempts.png)
 
 
 - Editorializing and awareness [^2]
 - Prohibiting phone use in certain spaces
 - Apps to track and limit phone use [^3]
 
+<br>
+
 ---
 
-<br><br>
+<br>
 
 
-## Spatial Resonance
+## Introducing: Spatial Resonance
 
 ### Let the built environment serve as an expansive, embodied interface to the digital world.
 
@@ -48,7 +49,7 @@ The technology to display information at a variety of sites is readily available
 
 I propose the development of a system for such device pairing and information sharing. It will be employed by a mobile application that allows users to create a profile, as they would at a social media platform, and selectively expose data to authorized peripherals called Resonators. These peripherals will broadcast BLE iBeacon[^4] signals, alerting the application of their proximity and their capabilities, at which point the application can broker data exchange over cloud infrastructure. The peripherals are now able to activate context-aware experiences based on the people present.
 
-![Resonator Family](/img/spatial-resonance/family.png)
+![Resonator Family|banner](/img/spatial-resonance/family.png)
 
 <iframe
     src="https://www.youtube.com/embed/-YOvgWOdf3Q?si=jsLYDcE5UDdsZgeU&amp;controls=0"
@@ -69,17 +70,17 @@ The first step for the system to work is the app, which serves as sensor and ini
 
 #### Onboarding Flow
 
-<img src="/img/spatial-resonance/onboarding.gif" alt="Onboarding Flow" style="width: 40%; border: 1px solid #ccc; border-radius: 4px;">
+![Onboarding Flow](/img/spatial-resonance/onboarding.gif)
 <br></br>
 
 #### Filling out your profile with voice AI assistant
 
-<img src="/img/spatial-resonance/profile.gif" alt="Filling out your profile with voice AI assistant" style="width: 40%; border: 1px solid #ccc; border-radius: 4px;">
+![Filling out your profile with voice AI assistant](/img/spatial-resonance/profile.gif)
 <br></br>
 
 #### Saving a web link to your media library
 
-<img src="/img/spatial-resonance/app.gif" alt="Saving a web link to your media library" style="width: 40%; border: 1px solid #ccc; border-radius: 4px;">
+![Saving a web link to your media library](/img/spatial-resonance/app.gif)
 <br></br>
 
 
@@ -95,9 +96,9 @@ When you approach the Icebreaker, your profile photo will be displayed with the 
 
 By pressing the button at the top, the prompt is produced via the thermal printer. This is achieved by a python backend service hosted on Heroku, authenticated as an admin to Firebase, which can fetch the profile information of users nearby and send to OpenAI's API for processing, with a system prompt I have perfected to obtain interesting conversation starters based on people's interests.
 
-![Icebreaker Resonator](/img/spatial-resonance/ib4.jpeg)
+![Icebreaker Resonator|banner](/img/spatial-resonance/ib4.jpeg)
 
-![Icebreaker Resonator](/img/spatial-resonance/receipt.jpeg)
+![Icebreaker Resonator|banner](/img/spatial-resonance/receipt.jpeg)
 
 <br></br>
 
@@ -108,16 +109,19 @@ Once you have been introduced to the environment and how Spatial Resonance works
 Links are globally unique, and retain their trade history. Make sure you snag all your favorite web links before someone else does!
 
 
-![Link Exchange Rendering](/img/spatial-resonance/lx.png)
+![Link Exchange Rendering|banner](/img/spatial-resonance/lx.png)
 
-![Link Exchange Resonator](/img/spatial-resonance/lx2.jpeg)
+![Link Exchange Resonator|banner](/img/spatial-resonance/lx2.jpeg)
 
 The UI is a Rect web application projected onto the table. The table is equipped with a separate raspberry pi, detecting the arcade button presses, and interfacing with the receipt printer. This pi is authenticated and uses the python admin interface to communicate with the Firebase backend. Users can use the buttons to interact with the web app. Because some websites refuse to be iFramed, I use URLBox's API to produce snapshots of sites so that they can be visualized. Once the trade button is pressed, the links actually are changed to the other person's library (URLs are globally unique so they are not copied) and a receipt with the binary encoding of the transaction is printed as a memento. If users were to check the app on their phones, they would see the new link they have obtained. Each URL retains its history of owners and how many times it has been traded, which could be used in the future to produce a dashboard of popular links.
 
-![Link Exchange Interface in Action](/img/spatial-resonance/lxaction.gif)
+![Link Exchange Interface in Action|banner](/img/spatial-resonance/lxaction.gif)
+
+<br>
 
 ---
-<br><br>
+
+<br>
 
 ## Computational Design Practice
 
@@ -133,9 +137,9 @@ Looking at existing work and references is a key part of the process. Dynamiclan
 
 Part of the speculative process is attempting to foresee what kinds of problematic dynamics creating a new system could enable. BLE Beacons have been used in the past to surveil shoppers in retail locations.[^8][^9] Spatial Resonance clearly explains how data is used and gives participants control. Resonators could be a vector of attack, so they are securely authenticated by Firebase with credentials, no public API's are used in this project. Due to the proximity requirement, users are held more accountable for their behavior, and something like a Zoom Bombing is less likely to occur.
 
-<img src="/img/spatial-resonance/opinion.png" alt="Google Trends data showing interest in 'phone addiction' and 'digital detox' over time" style="border: 1px solid #ccc; padding: 10px;">
+![Google Trends data showing interest in 'phone addiction' and 'digital detox' over time](/img/spatial-resonance/opinion.png)
 
-Kwet's Piece on Bluetooth Surveillance
+*Kwet's Piece on Bluetooth Surveillance*
 
 <br></br>
 
@@ -143,7 +147,7 @@ Kwet's Piece on Bluetooth Surveillance
 
 At the core, this system is enabled by Bluetooth Low Energy beacon technology. iOS devices, such as iphones, have the ability to scan for them in the background. The app I created performs this search, and when it detects a Resonator nearby, it communicates with the Firebase backend, logging itself in that Resonator's nearby users' list. Then the Resonator is able to fetch information related to that user and use it for context aware interactions.
 
-![System Diagram](/img/spatial-resonance/System.png)
+![System Diagram|banner](/img/spatial-resonance/System.png)
 
 Spatial Resonance is comprised of several software and hardware components:
 
@@ -162,9 +166,9 @@ Spatial Resonance is comprised of several software and hardware components:
 
 In order for the project to be successful, I also needed to make Resonators attractive and approachable. Inspired by the Calm Technology[^10] movement, I decided to use raw wood and projectors in order to achieve a softer, less abrasive information display. I also use paper and hardware buttons in order to create a tangible experience. The paper, in particular, has the added affordance of being a memento of the interaction, something you could keep and put in a scrapbook. In order to avoid boxiness, I explored wood bending techniques, using a CNC mill with a tapered bit, and using hot water. I went through many concept iterations in Rhino as well to determine the perfect form.
 
-![Design Iterations](/img/spatial-resonance/iterations-pen.png)
+![Design Iterations|banner](/img/spatial-resonance/iterations-pen.png)
 
-![Wood Bending Techniques](/img/spatial-resonance/wood.png)
+![Wood Bending Techniques|banner](/img/spatial-resonance/wood.png)
 
 <br></br>
 
@@ -193,7 +197,7 @@ Some of the first prompts produced by Icebreaker:
 
 * ### "Hey Manas and Vaibhav, if you could design a movie in which the world of art and architecture comes alive and starts interacting with humans, what wild and whimsical story would you both dream up? 🎨🏛️📽️"
 
-![First Icebreaker Prompts](/img/spatial-resonance/proto.jpeg)
+![First Icebreaker Prompts|banner](/img/spatial-resonance/proto.jpeg)
 
 <br></br>
 
@@ -201,9 +205,9 @@ Some of the first prompts produced by Icebreaker:
 
 My vision for this project is that people would download the app and fill out their profile in the comfort of their home, and then would encounter Resonators in public spaces, such as restaurants, bars, college campuses, etc. Members of the Spatial Resonance network users could then meet and interact in such spaces.
 
-![Icebreaker in a Bar](/img/spatial-resonance/atthebar.png)
+![Icebreaker in a Bar|banner](/img/spatial-resonance/atthebar.png)
 
-![Link Exchange in a Coworking Center](/img/spatial-resonance/laguna.png)
+![Link Exchange in a Coworking Center|banner](/img/spatial-resonance/laguna.png)
 
 
 <br></br>
@@ -217,6 +221,8 @@ My vision for this project is that people would download the app and fill out th
 [GSAPP Archive Page](https://gsapp-cdp.github.io/archive/projects/2025/spatial_resonance/)
 
 [See Final Review Slides](https://www.figma.com/deck/SLNc9ss1trxO4Wwk6afTNh/Colloq3-Final?node-id=1-34&t=nsQ9hun8s3G6ZxxE-1)
+
+<br></br>
 
 ## References
 

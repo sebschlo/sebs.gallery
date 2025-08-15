@@ -82,6 +82,8 @@ var mobile_site = false;
 var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 var saved_scroll_position = 0;
 var updating_hash_programmatically = false; // Flag to prevent circular hash events
+var project_images = [];
+var current_image_index = -1;
 
 // Mobile detection - do this early
 function mobileAndTabletcheck() {
@@ -714,10 +716,20 @@ if (mobile_site) {
 function openImageModal(imageSrc) {
   var modal = $('#imageModal');
   var modalImg = $('#modalImage');
-  
+
+  // Find all images in the current project content
+  project_images = [];
+  $(div_walls[global_index]).find('.wall_content img').each(function() {
+    project_images.push($(this).attr('src'));
+  });
+
+  current_image_index = project_images.indexOf(imageSrc);
+
   modalImg.attr('src', imageSrc);
   modal.removeClass('hidden').addClass('show');
-  
+
+  updateModalNav();
+
   // Track modal opening
   mixpanel.track('image_modal_opened', {'image_src': imageSrc});
 }
@@ -725,17 +737,46 @@ function openImageModal(imageSrc) {
 function closeImageModal() {
   var modal = $('#imageModal');
   modal.removeClass('show');
-  
+
   // Use setTimeout to match CSS transition duration
   setTimeout(function() {
     modal.addClass('hidden');
   }, 300);
-  
+
   mixpanel.track('image_modal_closed');
 }
 
+function updateModalNav() {
+  if (project_images.length > 1) {
+    $('#modal-prev').toggleClass('hidden', current_image_index === 0);
+    $('#modal-next').toggleClass('hidden', current_image_index === project_images.length - 1);
+  } else {
+    $('#modal-prev').addClass('hidden');
+    $('#modal-next').addClass('hidden');
+  }
+}
+
+function showNextImage() {
+  if (current_image_index < project_images.length - 1) {
+    current_image_index++;
+    $('#modalImage').attr('src', project_images[current_image_index]);
+    updateModalNav();
+  }
+}
+
+function showPrevImage() {
+  if (current_image_index > 0) {
+    current_image_index--;
+    $('#modalImage').attr('src', project_images[current_image_index]);
+    updateModalNav();
+  }
+}
+
+
 // Modal event listeners
 $('.image-modal-close').on('click', closeImageModal);
+$('#modal-next').on('click', showNextImage);
+$('#modal-prev').on('click', showPrevImage);
 
 // Close modal when clicking outside the image
 $('#imageModal').on('click', function(e) {
@@ -751,6 +792,14 @@ $(document).on('keydown', function(e) {
       closeImageModal();
     } else if ($('#left-menu').hasClass('mobile-open')) {
       closeMobileMenu();
+    }
+  } else if (e.keyCode === 37) { // Left arrow
+    if ($('#imageModal').hasClass('show')) {
+      showPrevImage();
+    }
+  } else if (e.keyCode === 39) { // Right arrow
+    if ($('#imageModal').hasClass('show')) {
+      showNextImage();
     }
   }
 });
