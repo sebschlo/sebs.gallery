@@ -1,6 +1,8 @@
 # Satellite Pack
 *Brooklyn, NY, 2022*
 
+![banner](img/satellite_iso.jpeg)
+
 ## Vision
 
 I always carry a fanny-pack with my essentials in it. The crossbody form stays close to the body and is easily accessible, becoming almost a part of myself. It can also be swung back to get out of the way. However, when  carrying a larger bag, they clash and compete for shoulder space. Sometimes I would place the fanny-pack inside the larger bag, but then you lose accessibility. Sometimes I'd transfer its contents into the larger bag, but this process is error prone and can lead to forgetting something. There should be a better form factor for the city dweller to carry varying quantities of objects.

@@ -14,7 +14,7 @@
     style="aspect-ratio: 16 / 9; width: 100%;">
 </iframe>
 
-*Supercut emphasizing prominence of phone addiction as a theme in public discourse and product development*
+*Supercut emphasizing prominence of phone addiction as a theme in public discourse and product development. Created algorithmically with a modified version of Sam Levigne's library [videogrep.](https://github.com/antiboredom/videogrep)*
 
 <br></br>
 We can observe from Google Trends that people are concerned about their phone use, and likely find it problematic. Interest in terms such as "phone addiction" and "digital detox" are on a steady climb. It is interesting to note the dip in the former during the COVID pandemic and a sharp rise in the latter right thereafter.
